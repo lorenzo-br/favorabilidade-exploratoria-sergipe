@@ -5,12 +5,23 @@ A comparação usa `reference/` como referência da execução de 27/10/2026;
 não afirma equivalência com a pilha GDAL original nem valida a interpretação
 geológica dos parâmetros.
 
+Em 29/10/2026, o comando `python reproduzir.py` também foi executado do
+início ao fim em um clone Git limpo, sem resultados gerados previamente.
+Nessa máquina, a execução levou aproximadamente três minutos. O teste usou
+as bibliotecas já instaladas nas versões registradas; não testou instalação
+em um ambiente virtual recém-criado nem a execução do GitHub Actions.
+
 Na primeira reconstrução integral das etapas:
 
 - O cadastro apresentou 31.110 registros; 261 poços eram elegíveis antes do
   desagrupamento. Os 246 poços selecionados e as 39 classes positivas
   coincidiram com a tabela histórica. A diferença máxima entre a projeção
   independente auditada e as coordenadas históricas foi de 0,000047 m.
+- A tabela histórica contém 315 poços, incluindo 69 secos com indícios.
+  Todos os 315 identificadores, classes e coordenadas foram confrontados com
+  o cadastro. O teste de refazer a seleção por célula se aplica aos 246
+  poços classificados; ele não reconstitui o critério de seleção dos 69
+  poços com indícios.
 - A imputação identificou nove intervalos medidos em quatro poços e 2.411
   registros imputados entre 2.442 atribuídos às duas formações.
 - A validação espacial retornou ROC-AUC de 0,6025641025641025 e precisão
@@ -21,6 +32,9 @@ Na primeira reconstrução integral das etapas:
 - Foram regeneradas 16 figuras, cada uma em PNG, PDF e SVG. A verificação
   própria do pacote conferiu as figuras PNG a 300 dpi, as predições da
   imputação, os folds, o recorte e a aditividade de Shapley.
+- Na comparação visual numérica local, os pixels das 16 figuras PNG
+  coincidiram com as figuras do manuscrito. Em outros ambientes, variações
+  de fontes e bibliotecas podem alterar pixels sem alterar os dados.
 - Os testes rápidos cobriram valores-limite e prioridade de Ro, conexões
   ortogonais e diagonais de Dijkstra e conservação da soma no reescalonamento
   de fontes.

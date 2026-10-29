@@ -42,6 +42,7 @@ geológica não confirmada.
 | `study/verify_oct27/new/` | Rasters e métricas históricas usados como referência auxiliar; não são os resultados do cenário RF atual |
 | `reference/` | Métricas, predições e mapas congelados para comparação |
 | `reference/Artigo_Sergipe_Pipeline_RF_Revisado.docx` | Manuscrito usado como referência; sua diagramação não é regenerada pelo executador |
+| `reference/figuras_do_manuscrito/` | As 16 figuras de referência em PNG, PDF e SVG |
 | `data/base_compilada/` | Cópia de referência das tabelas consolidadas; geradas novamente por `compilar_base.py` |
 | `reproduzir.py` | Execução ordenada do cenário |
 | `auditar_base.py` | Verificação da seleção de poços contra o cadastro original |
@@ -131,3 +132,15 @@ por si só, autorização para redistribuir todas as planilhas e camadas**.
 Verifique a titularidade, os termos de acesso e as licenças antes de tornar
 o repositório público. Não foi atribuída uma licença aberta a arquivos cuja
 titularidade não foi estabelecida.
+
+Para publicar esta cópia no GitHub, crie um repositório vazio e privado,
+substitua o endereço abaixo pelo endereço desse repositório e execute:
+
+```bash
+git remote add origin https://github.com/USUARIO/REPOSITORIO.git
+git push -u origin reproducao-pipeline
+```
+
+Esta cópia usa a branch `reproducao-pipeline`. A URL de exemplo não é um
+repositório real. A criação e o envio dependem da autenticação de quem possui
+a conta ou organização de destino.

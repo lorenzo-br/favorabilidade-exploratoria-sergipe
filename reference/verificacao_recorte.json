@@ -1,0 +1,27 @@
+{
+  "favorabilidade_independente_recorte_provisorio.tif": {
+    "pixels_validos": 371206,
+    "pixels_nodata": 1170866,
+    "nodata": -9999,
+    "epsg": 31984
+  },
+  "suporte_independente_recorte_provisorio.tif": {
+    "pixels_validos": 371206,
+    "pixels_nodata": 1170866,
+    "nodata": -9999,
+    "epsg": 31984
+  },
+  "mascara": {
+    "fonte": "Recorte operacional aproximado — limite da bacia não confirmado",
+    "area_grade_km2": 23200.375,
+    "n_pocos_dentro": 245,
+    "pocos_fora": [
+      {
+        "well_id": "2-PE-1A-SE",
+        "population": "barren_dry",
+        "x_utm": 692126.0450469084,
+        "y_utm": 8756062.910170918
+      }
+    ]
+  }
+}

@@ -71,8 +71,29 @@ def selecionar():
 
 def main():
     frame, n_raw, n_eligible = selecionar()
-    frozen = pd.read_csv(FIG / "raw" / "fault_well_metrics.csv")
-    frozen = frozen[frozen.population.isin(["barren_dry", "discoveries"])].copy()
+    all_frozen = pd.read_csv(FIG / "raw" / "fault_well_metrics.csv")
+    all_frozen["chave"] = all_frozen.well_id.map(normalize_well_name)
+    raw=pd.read_csv(FIG / "raw" / "wells.csv", sep=";", encoding="latin1", low_memory=False)
+    raw["chave"]=raw.POCO.map(normalize_well_name)
+    raw=raw[raw.chave.isin(all_frozen.chave)].copy()
+    if raw.chave.duplicated().any() or all_frozen.chave.duplicated().any():
+        raise ValueError("Cadastro ou referência com identificadores ambíguos")
+    comparison=all_frozen.merge(raw, on="chave", how="left", validate="one_to_one", indicator=True,
+                                suffixes=("_referencia","_cadastro"))
+    if (comparison._merge!="both").any() or len(comparison)!=315:
+        raise ValueError("Tabela histórica contém poços sem correspondência no cadastro")
+    lo=pd.to_numeric(comparison.LONGITUDE_BASE_DD_cadastro.astype(str).str.replace(",", "."),errors="coerce")
+    la=pd.to_numeric(comparison.LATITUDE_BASE_DD_cadastro.astype(str).str.replace(",", "."),errors="coerce")
+    rx,ry=utm24s(lo,la)
+    all_errors=np.hypot(rx-comparison.x_utm,ry-comparison.y_utm)
+    c=constantes_wells()
+    classes=comparison.RECLASSIFICACAO_cadastro.fillna("").astype(str).str.strip().str.upper()
+    expected=np.where(classes.isin(c["POSITIVE_RECLASSES"]),1,
+               np.where(classes.isin(c["NEGATIVE_RECLASSES"]),0,
+               np.where(classes.str.contains("SECO COM IND"),-1,999)))
+    if not np.isfinite(all_errors).all() or all_errors.max()>0.001 or not np.array_equal(expected,comparison.Target.to_numpy()):
+        raise ValueError("Rótulos ou coordenadas da tabela histórica divergem do cadastro")
+    frozen = all_frozen[all_frozen.population.isin(["barren_dry", "discoveries"])].copy()
     frozen["chave"] = frozen.well_id.map(normalize_well_name)
     if frozen.chave.duplicated().any():
         raise ValueError("Identificadores normalizados duplicados na referência")
@@ -89,6 +110,9 @@ def main():
     cols = ["POCO", "well_id", "chave", "Target", "cell_x", "cell_y", "prof", "conclusao", "x_recalculado", "y_recalculado", "x_utm", "y_utm"]
     joined[cols].to_csv(out / "pocos_recalculados_e_referencia.csv", index=False)
     report = {"cadastro_linhas": n_raw, "pocos_elegiveis_pre_desagrupamento": n_eligible,
+              "linhas_tabela_historica_conferidas":len(comparison),
+              "pocos_com_indicios_historicos":int((comparison.Target==-1).sum()),
+              "deslocamento_maximo_tabela_historica_m":float(all_errors.max()),
               "pocos_selecionados": len(joined), "descobertas": int(joined.Target.sum()),
               "secos_sem_indicios": int((joined.Target == 0).sum()),
               "identificadores_concordantes": len(joined),

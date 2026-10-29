@@ -57,6 +57,23 @@ def check_full():
     orig=json.loads((REF/'imputacao_rf_metadados.json').read_text(encoding='utf-8'))
     for key in ('eligible_rows','imputed_eligible_rows','measured_training_rows','measured_training_wells'):
         if imp[key]!=orig[key]:raise AssertionError(f'{key} diverge da referência')
+    # Verifica a tabela compilada inteira, incluindo rótulos, fontes e Ro;
+    # não basta reproduzir somente os totais ou as métricas agregadas.
+    made=pd.read_csv(ROOT/'outputs/base_compilada/intervalos_geoquimicos.csv',float_precision='round_trip')
+    saved=pd.read_csv(ROOT/'data/base_compilada/intervalos_geoquimicos.csv',float_precision='round_trip')
+    if len(made)!=len(saved) or list(made.columns)!=list(saved.columns):
+        raise AssertionError('A tabela compilada de intervalos possui outro formato')
+    numeric=['Topo','Base','X','Y','S1','S2','Tmax','Ro']
+    numeric_error={}
+    for field in numeric:
+        v=made[field].to_numpy(dtype=float); ref=saved[field].to_numpy(dtype=float)
+        if not np.allclose(v,ref,atol=1e-6,rtol=1e-9,equal_nan=True):
+            raise AssertionError(f'Tabela de intervalos diverge em {field}')
+        diff=np.abs(v-ref)
+        numeric_error[field]=float(np.nanmax(diff)) if np.isfinite(diff).any() else 0.
+    for field in [x for x in made.columns if x not in numeric]:
+        if not made[field].fillna('').equals(saved[field].fillna('')):
+            raise AssertionError(f'Tabela de intervalos diverge em {field}')
     raster_diffs={}
     for name in ('favorabilidade_independente.tif','suporte_independente.tif'):
         with Image.open(base/name) as im: now=np.asarray(im).copy()
@@ -68,6 +85,7 @@ def check_full():
         raster_diffs[name]=delta
     files=list((FIG/'figuras').glob('*.png'))
     if len(files)!=16:raise AssertionError(f'Esperadas 16 figuras PNG; encontradas {len(files)}')
+    pixel_equal=0
     for image in files:
         with Image.open(image) as im:
             im.verify()
@@ -76,9 +94,16 @@ def check_full():
             if not dpi or abs(dpi[0]-300)>1:raise AssertionError(f'DPI inválido: {image.name}')
         for ext in ('.svg','.pdf'):
             if not image.with_suffix(ext).is_file():raise AssertionError(f'Falta {image.with_suffix(ext).name}')
+        original=REF/'figuras_do_manuscrito'/image.name
+        if original.is_file():
+            with Image.open(image) as im: generated_pixels=np.asarray(im.convert('RGBA'))
+            with Image.open(original) as im: reference_pixels=np.asarray(im.convert('RGBA'))
+            if generated_pixels.shape==reference_pixels.shape and np.array_equal(generated_pixels,reference_pixels):
+                pixel_equal+=1
     report={'resultado':'aprovado','pocos':len(a),'roc_auc':float(current['roc_auc']),
             'precisao_media':float(current['average_precision']),'max_diferenca_oof':err,
-            'max_diferenca_rasters':raster_diffs,'figuras':len(files),
+            'max_diferenca_rasters':raster_diffs,'max_diferenca_intervalos':numeric_error,'figuras':len(files),
+            'pngs_com_pixels_iguais_ao_manuscrito':pixel_equal,
             'nota':'Comparação numérica; hashes das figuras podem variar por metadados e versões de fontes.'}
     out=ROOT/'outputs';out.mkdir(exist_ok=True)
     (out/'comparacao_referencia.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
