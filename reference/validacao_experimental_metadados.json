@@ -1,0 +1,246 @@
+{
+  "roc_auc": 0.6025641025641025,
+  "average_precision": 0.2777124974540585,
+  "prevalence": 0.15853658536585366,
+  "n_wells": 246,
+  "positive": 39,
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 173,
+      "n_test": 73,
+      "positive_test": 13,
+      "controls": {
+        "coqueiro": 5,
+        "muribeca": 23
+      },
+      "kernels": {
+        "coqueiro": "Matern(length_scale=1.14e+04, nu=2.5) + WhiteKernel(noise_level=1e-05)",
+        "muribeca": "Matern(length_scale=6.45e+03, nu=2.5) + WhiteKernel(noise_level=0.1)"
+      },
+      "active_sources": 1538713,
+      "selected_sources": 25,
+      "source_stride": 61549,
+      "weight_scale": 63895.31431202828
+    },
+    {
+      "fold": 1,
+      "n_train": 208,
+      "n_test": 38,
+      "positive_test": 4,
+      "controls": {
+        "coqueiro": 6,
+        "muribeca": 27
+      },
+      "kernels": {
+        "coqueiro": "Matern(length_scale=1.24e+04, nu=2.5) + WhiteKernel(noise_level=1e-05)",
+        "muribeca": "Matern(length_scale=8.57e+03, nu=2.5) + WhiteKernel(noise_level=0.1)"
+      },
+      "active_sources": 1531924,
+      "selected_sources": 25,
+      "source_stride": 61277,
+      "weight_scale": 61560.05646392235
+    },
+    {
+      "fold": 2,
+      "n_train": 204,
+      "n_test": 42,
+      "positive_test": 3,
+      "controls": {
+        "coqueiro": 5,
+        "muribeca": 22
+      },
+      "kernels": {
+        "coqueiro": "Matern(length_scale=1.82e+04, nu=2.5) + WhiteKernel(noise_level=1e-05)",
+        "muribeca": "Matern(length_scale=100, nu=2.5) + WhiteKernel(noise_level=0.000837)"
+      },
+      "active_sources": 1542072,
+      "selected_sources": 25,
+      "source_stride": 61683,
+      "weight_scale": 61777.44566262333
+    },
+    {
+      "fold": 3,
+      "n_train": 193,
+      "n_test": 53,
+      "positive_test": 8,
+      "controls": {
+        "coqueiro": 4,
+        "muribeca": 26
+      },
+      "kernels": {
+        "coqueiro": "Matern(length_scale=1.67e+04, nu=2.5) + WhiteKernel(noise_level=1e-05)",
+        "muribeca": "Matern(length_scale=1.07e+04, nu=2.5) + WhiteKernel(noise_level=0.1)"
+      },
+      "active_sources": 1531837,
+      "selected_sources": 25,
+      "source_stride": 61274,
+      "weight_scale": 51976.356608948205
+    },
+    {
+      "fold": 4,
+      "n_train": 206,
+      "n_test": 40,
+      "positive_test": 11,
+      "controls": {
+        "coqueiro": 4,
+        "muribeca": 24
+      },
+      "kernels": {
+        "coqueiro": "Matern(length_scale=8.63e+03, nu=2.5) + WhiteKernel(noise_level=1e-05)",
+        "muribeca": "Matern(length_scale=7.48e+03, nu=2.5) + WhiteKernel(noise_level=0.1)"
+      },
+      "active_sources": 1539279,
+      "selected_sources": 25,
+      "source_stride": 61572,
+      "weight_scale": 63368.517267046045
+    }
+  ],
+  "full_data_crosscheck_historical_raster_at_wells": {
+    "n": 246,
+    "mae": 0.030500768956968287,
+    "median_abs_difference": 0.015741343360865773,
+    "pearson_correlation": 0.9589638890150344,
+    "exact_fraction": 0.0
+  },
+  "fold_imputers": [
+    {
+      "fold": 0,
+      "regressor_labels": 7,
+      "regressor_wells": 2,
+      "label_wells": [
+        "1ALG1SE",
+        "1AN3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 5,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 5,
+          "rows": 145,
+          "rows_predicted": 139
+        },
+        "muribeca": {
+          "n_wells": 23,
+          "rows": 816,
+          "rows_predicted": 799
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "regressor_labels": 8,
+      "regressor_wells": 3,
+      "label_wells": [
+        "1AG1SE",
+        "1ALG1SE",
+        "1AN3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 6,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 6,
+          "rows": 177,
+          "rows_predicted": 171
+        },
+        "muribeca": {
+          "n_wells": 27,
+          "rows": 885,
+          "rows_predicted": 865
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "regressor_labels": 4,
+      "regressor_wells": 3,
+      "label_wells": [
+        "1AG1SE",
+        "1AN3SE",
+        "1NI3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 4
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 5,
+          "rows": 99,
+          "rows_predicted": 99
+        },
+        "muribeca": {
+          "n_wells": 22,
+          "rows": 654,
+          "rows_predicted": 640
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "regressor_labels": 9,
+      "regressor_wells": 4,
+      "label_wells": [
+        "1AG1SE",
+        "1ALG1SE",
+        "1AN3SE",
+        "1NI3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 7,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 4,
+          "rows": 117,
+          "rows_predicted": 111
+        },
+        "muribeca": {
+          "n_wells": 26,
+          "rows": 1036,
+          "rows_predicted": 1011
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "regressor_labels": 7,
+      "regressor_wells": 3,
+      "label_wells": [
+        "1AG1SE",
+        "1ALG1SE",
+        "1NI3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 5,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 4,
+          "rows": 170,
+          "rows_predicted": 164
+        },
+        "muribeca": {
+          "n_wells": 24,
+          "rows": 907,
+          "rows_predicted": 888
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Fault raster independently rasterized by pixel-centre rule, not verified pixel-wise against GDAL.",
+    "Basement independently reprojected from the AIG source; sampling differs from the A1 GDAL audit.",
+    "Formation-boundary and control records from test wells and test blocks were excluded.",
+    "Thickness imputer was fitted within each fold but used only 2 to 4 labeled wells.",
+    "Two conflicting geochemical well locations were excluded and Ro measurements were restored; the historical raster is not directly comparable.",
+    "Some geological/stratigraphic assumptions and identifier matches need expert validation.",
+    "This is an independent experimental evaluation, not proof of the historical map provenance."
+  ]
+}

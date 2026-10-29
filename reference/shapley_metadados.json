@@ -1,0 +1,13 @@
+{
+  "background_n": 246,
+  "n_coalitions": 32,
+  "max_additivity_error": 4.440892098500626e-16,
+  "mean_absolute_shapley": {
+    "Charge_Access": 0.025875698098414984,
+    "Dist_Fault": 0.022156661699031816,
+    "Fault_Density": 0.050836556526944396,
+    "Isopach": 0.05651975209718434,
+    "Basement_Depth": 0.032605832659685835
+  },
+  "caution": "Interventional empirical-background Shapley values; inputs may be correlated, not causal effects."
+}

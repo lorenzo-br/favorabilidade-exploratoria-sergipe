@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+outputs/
+study/independent_figures/derived/
+study/independent_figures/dados_derivados/
+study/independent_figures/figuras/
+study/verificacao_final.json

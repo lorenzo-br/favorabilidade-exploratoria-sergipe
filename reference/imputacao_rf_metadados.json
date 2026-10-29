@@ -1,0 +1,211 @@
+{
+  "mode": "experimental_por_solicitacao; nao validado para adocao final",
+  "features": [
+    "Topo",
+    "X",
+    "Y"
+  ],
+  "n_estimators": 300,
+  "min_samples_leaf": 2,
+  "random_state": 42,
+  "measured_training_rows": 9,
+  "measured_training_wells": 4,
+  "training_wells": [
+    "1AG1SE",
+    "1ALG1SE",
+    "1AN3SE",
+    "1NI3SE"
+  ],
+  "training_counts_by_formation": {
+    "Muribeca": 7,
+    "Coqueiro Seco": 2
+  },
+  "eligible_rows_with_ro": 16,
+  "eligible_rows_ro_primary": 1,
+  "observed_min_m": 3.0,
+  "observed_max_m": 21.0,
+  "initial_eligible_missing_baseline": 2414,
+  "all_imputed_rows": 8725,
+  "imputed_eligible_rows": 2411,
+  "eligible_rows": 2442,
+  "predicted_m": {
+    "min": 5.315111111111037,
+    "median": 7.315753968253944,
+    "max": 9.24418253968247
+  },
+  "nearest_measured_well_km": {
+    "median": 26.54148305480395,
+    "p90": 149.0521937805245,
+    "max": 223.63352819271432
+  },
+  "eligible_imputed_top_outside_observed_range": 960,
+  "eligible_imputed_top_outside_observed_fraction": 0.3981750311074243,
+  "controls": {
+    "coqueiro": {
+      "n_wells": 23,
+      "rows": 1324,
+      "rows_predicted": 1318
+    },
+    "muribeca": {
+      "n_wells": 31,
+      "rows": 1118,
+      "rows_predicted": 1093
+    }
+  },
+  "leave_one_well_out_regressor_only": {
+    "rf": {
+      "mae_m": 4.075185185185185,
+      "mae_medio_por_poco_m": 2.9111666666666656
+    },
+    "10m": {
+      "mae_m": 5.777777777777778,
+      "mae_medio_por_poco_m": 4.575
+    },
+    "mediana": {
+      "mae_m": 4.333333333333333,
+      "mae_medio_por_poco_m": 3.225
+    }
+  },
+  "coordinate_policy": "Projeção das coordenadas geográficas para SIRGAS 2000 UTM 24S; poços com diferença superior a 1 km em relação ao cadastro ANP excluídos da geoquímica e das referências estratigráficas, mas mantidos na classificação.",
+  "coordinate_discrepancy_excluded_wells": [
+    "1FVB1SE",
+    "1TC1SE"
+  ],
+  "limitations": [
+    "Somente 9 valores únicos em 4 poços; ausência possivelmente não aleatória.",
+    "Seleção das amostras observadas para o teste do regressor utiliza tabelas estratigráficas da base completa.",
+    "As estimativas pontuais não representam incerteza de imputação; o modelo não contém atributo de formação.",
+    "Treino do imputador e seleção estratigráfica da validação do classificador são feitos em cada fold."
+  ],
+  "fold_imputers": [
+    {
+      "fold": 0,
+      "regressor_labels": 7,
+      "regressor_wells": 2,
+      "label_wells": [
+        "1ALG1SE",
+        "1AN3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 5,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 5,
+          "rows": 145,
+          "rows_predicted": 139
+        },
+        "muribeca": {
+          "n_wells": 23,
+          "rows": 816,
+          "rows_predicted": 799
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "regressor_labels": 8,
+      "regressor_wells": 3,
+      "label_wells": [
+        "1AG1SE",
+        "1ALG1SE",
+        "1AN3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 6,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 6,
+          "rows": 177,
+          "rows_predicted": 171
+        },
+        "muribeca": {
+          "n_wells": 27,
+          "rows": 885,
+          "rows_predicted": 865
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "regressor_labels": 4,
+      "regressor_wells": 3,
+      "label_wells": [
+        "1AG1SE",
+        "1AN3SE",
+        "1NI3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 4
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 5,
+          "rows": 99,
+          "rows_predicted": 99
+        },
+        "muribeca": {
+          "n_wells": 22,
+          "rows": 654,
+          "rows_predicted": 640
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "regressor_labels": 9,
+      "regressor_wells": 4,
+      "label_wells": [
+        "1AG1SE",
+        "1ALG1SE",
+        "1AN3SE",
+        "1NI3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 7,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 4,
+          "rows": 117,
+          "rows_predicted": 111
+        },
+        "muribeca": {
+          "n_wells": 26,
+          "rows": 1036,
+          "rows_predicted": 1011
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "regressor_labels": 7,
+      "regressor_wells": 3,
+      "label_wells": [
+        "1AG1SE",
+        "1ALG1SE",
+        "1NI3SE"
+      ],
+      "label_counts_by_formation": {
+        "Muribeca": 5,
+        "Coqueiro Seco": 2
+      },
+      "controls": {
+        "coqueiro": {
+          "n_wells": 4,
+          "rows": 170,
+          "rows_predicted": 164
+        },
+        "muribeca": {
+          "n_wells": 24,
+          "rows": 907,
+          "rows_predicted": 888
+        }
+      }
+    }
+  ]
+}
