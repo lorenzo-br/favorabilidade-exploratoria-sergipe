@@ -1,5 +1,26 @@
 # Reprodução do mapeamento de favorabilidade na Bacia de Sergipe
 
+## Figuras revisadas
+
+Após a reprodução, `outputs/figuras_revisadas/` contém a Figura 10 sem poços
+para o texto principal, a versão com poços e legenda para o suplemento e a
+Figura 9 com o rótulo “Espessura sedimentar estimada”. As figuras são salvas
+em PNG (300 dpi), PDF e SVG. Os mapas e os valores não foram recalculados para
+esta alteração de apresentação. Os círculos representam poços secos sem
+indícios e os triângulos, descobertas; 245 dos 246 poços estão no recorte.
+As figuras históricas permanecem em `reference/figuras_do_manuscrito/`.
+
+Para gerar apenas as novas figuras sem reexecutar todo o pipeline:
+
+```bash
+python gerar_figuras_revisadas.py
+```
+
+Quando presentes, usam-se as saídas numéricas da reprodução em
+`study/independent_figures/dados_derivados/`. Caso contrário, o comando usa
+os rasters e as tabelas de referência incluídos no repositório. O contorno é
+operacional, e sua identificação como limite oficial não foi confirmada.
+
 Este repositório organiza os dados, o código e os resultados de referência
 do **cenário independente com imputação de espessura por Random Forest**
 utilizado no manuscrito. O fluxo calcula o indicador geoquímico, interpola

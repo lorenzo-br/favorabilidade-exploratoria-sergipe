@@ -59,6 +59,7 @@ def main():
       ("Compilação das bases e tabelas derivadas", ROOT, ROOT / "compilar_base.py", None),
       ("Verificações herdadas da execução", STUDY, STUDY / "verificar_resultados.py", None),
       ("Comparação com resultados de referência", ROOT, ROOT / "verificar_reproducao.py", {"REPRO_CHECK":"full"}),
+      ("Figuras revisadas para o manuscrito", ROOT, ROOT / "gerar_figuras_revisadas.py", None),
     ]
     for label,cwd,script,extra in steps:
         run(label,cwd,script,env,extra)
