@@ -1,4 +1,10 @@
 .venv/
+.validacao-publicacao/
+.validacao-minima/
+.arquivo-local/
+.tmp.driveupload/
+.tmp.drivedownload/
+/referencias (2).zip
 __pycache__/
 *.py[cod]
 .DS_Store

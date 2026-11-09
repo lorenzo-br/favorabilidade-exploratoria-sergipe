@@ -1,167 +1,96 @@
-# Reprodução do mapeamento de favorabilidade na Bacia de Sergipe
+# Favorabilidade exploratória na Bacia de Sergipe
 
-## Figuras revisadas
+Código e dados para reproduzir o estudo [Um Arcabouço Computacional em Dois
+Estágios para Mapeamento de Favorabilidade Exploratória com Dados Públicos
+Geoquímicos e Geofísicos: Aplicação na Bacia de Sergipe](https://docs.google.com/document/d/1qm6jm8MaA75rMDPVSypS7P4Tj359lPxhiBCj-FUu2ik/edit).
+O fluxo integra dados geoquímicos, estruturais e geofísicos; estima a
+espessura dos intervalos amostrados por Random Forest, interpola indicadores
+por processos gaussianos, calcula acessibilidade por Dijkstra e ajusta um
+classificador Random Forest. A avaliação usa cinco grupos de blocos espaciais.
 
-Após a reprodução, `outputs/figuras_revisadas/` contém a Figura 10 sem poços
-para o texto principal, a versão com poços e legenda para o suplemento e a
-Figura 9 com o rótulo “Espessura sedimentar estimada”. As figuras são salvas
-em PNG (300 dpi), PDF e SVG. Os mapas e os valores não foram recalculados para
-esta alteração de apresentação. Os círculos representam poços secos sem
-indícios e os triângulos, descobertas; 245 dos 246 poços estão no recorte.
-As figuras históricas permanecem em `reference/figuras_do_manuscrito/`.
-
-Para gerar apenas as novas figuras sem reexecutar todo o pipeline:
-
-```bash
-python gerar_figuras_revisadas.py
-```
-
-Quando presentes, usam-se as saídas numéricas da reprodução em
-`study/independent_figures/dados_derivados/`. Caso contrário, o comando usa
-os rasters e as tabelas de referência incluídos no repositório. O contorno é
-operacional, e sua identificação como limite oficial não foi confirmada.
-
-Este repositório organiza os dados, o código e os resultados de referência
-do **cenário independente com imputação de espessura por Random Forest**
-utilizado no manuscrito. O fluxo calcula o indicador geoquímico, interpola
-as formações por GPR, calcula acessibilidade por Dijkstra, ajusta o
-classificador Random Forest e avalia suas predições em cinco grupos espaciais.
-
-**Escopo da reprodução:** o alvo é o cenário experimental de 27/10/2026,
-não a execução histórica original baseada na pilha geoespacial GDAL. O
-repositório contém tanto dados de origem quanto tabelas e rasters
-intermediários históricos congelados necessários à reprodução e à auditoria.
-A seleção dos poços é reconstruída e confrontada com o cadastro, mas as
-coordenadas e a tabela histórica de poços permanecem como entradas exatas do
-experimento. Detalhes e limites estão em [docs/DADOS.md](docs/DADOS.md) e
-[docs/METODO_E_LIMITACOES.md](docs/METODO_E_LIMITACOES.md).
-
-## Resultado de referência
-
-| Verificação | Valor do cenário |
-|---|---:|
-| Poços classificados | 246 (39 descobertas, 207 secos) |
-| Registros atribuídos às duas formações | 2.442 |
-| Registros atribuídos com base estimada | 2.411 |
-| Treinamento do regressor de espessura | 9 intervalos em 4 poços |
-| ROC-AUC das predições fora do treinamento | 0,6025641026 |
-| Precisão média das predições fora do treinamento | 0,2777124975 |
-| Figuras | 10 principais e 6 suplementares |
-
-Os escores não foram calibrados como probabilidades de descoberta. A
-acurácia da imputação de espessura não está estabelecida pelos nove
-intervalos observados; o recorte cartográfico é operacional, com proveniência
-geológica não confirmada.
-
-## Estrutura
+## Conteúdo
 
 | Caminho | Conteúdo |
 |---|---|
-| `study/drive_src/` | Planilhas geoquímicas e estratigráficas e código de origem do experimento |
-| `study/independent_figures/raw/` | Cadastro de poços, falhas, isópaca, embasamento e tabela histórica de poços |
-| `study/boundary/` | Shapefile do recorte operacional aproximado |
-| `study/verify_oct27/new/` | Rasters e métricas históricas usados como referência auxiliar; não são os resultados do cenário RF atual |
-| `reference/` | Métricas, predições e mapas congelados para comparação |
-| `reference/Artigo_Sergipe_Pipeline_RF_Revisado.docx` | Manuscrito usado como referência; sua diagramação não é regenerada pelo executador |
-| `reference/figuras_do_manuscrito/` | As 16 figuras de referência em PNG, PDF e SVG |
-| `data/base_compilada/` | Cópia de referência das tabelas consolidadas; geradas novamente por `compilar_base.py` |
-| `reproduzir.py` | Execução ordenada do cenário |
-| `auditar_base.py` | Verificação da seleção de poços contra o cadastro original |
-| `verificar_reproducao.py` | Integridade por SHA-256 e comparação numérica com a referência |
-| `tests/` | Testes das regras de maturidade, do grafo e das fontes |
-| `docs/` | Dados, método, limites e instruções |
+| `reproduzir.py` | Executa o processamento, as figuras e as verificações. |
+| `requirements.txt` | Versões das dependências Python. |
+| `study/` | Código do estudo, dados de entrada e camadas de referência históricas necessárias ao fluxo. |
+| `data/base_compilada/` | Tabelas de dados e resultados congelados, com manifesto e contagens. |
+| `reference/` | Predições, mapas, metadados e figuras de referência para comparação. |
+| `manifesto_insumos.json` | Tamanhos e hashes SHA-256 dos insumos e referências utilizados na verificação. |
+| `tests/` | Testes de regras geoquímicas, distâncias no grafo e seleção de fontes. |
 
-As saídas de uma nova execução ficam em `study/independent_figures/derived/`,
-`study/independent_figures/dados_derivados/`,
-`study/independent_figures/figuras/` e `outputs/`. Essas pastas são ignoradas
-pelo Git para não substituir os dados de entrada ou a referência. A
-reexecução **sobrescreve saídas geradas nessa cópia**; use outro clone se
-quiser conservar uma execução anterior.
+Os nomes das figuras em `reference/figuras_do_manuscrito/` seguem a
+numeração da versão em que foram geradas e não coincidem integralmente com a
+numeração do artigo final.
 
-## Instalação
+Em `data/base_compilada/`, `pocos_classificados.csv` contém a população de
+poços; `intervalos_geoquimicos.csv`, os registros e indicadores de
+imputação; `predicoes_oof.csv`, os escores fora do treinamento; e
+`atributos_do_classificador.csv` e `contribuicoes_shapley.csv`, os atributos
+e explicações do modelo ajustado à base completa. Topo e base são profundidades
+em metros; as coordenadas estão em SIRGAS 2000 / UTM 24S. O manifesto da pasta
+lista os arquivos, suas contagens e seus hashes. As planilhas originais estão
+em `study/drive_src/`, e os dados espaciais em
+`study/independent_figures/raw/` e `study/boundary/`.
 
-Use Python 3.12, em um ambiente virtual. As versões de pacotes utilizadas na
-execução validada estão em `requirements.txt`. A instalação padrão usa a
-internet para obter as dependências; as fontes e versões são fixadas, mas
-o arquivo não é um lock de binários por plataforma.
+## Instalação e reprodução
 
-Linux/macOS:
+Use Python 3.12 e crie um ambiente virtual. Em Linux ou macOS:
 
 ```bash
 python3.12 -m venv .venv
-. .venv/bin/activate
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python verificar_reproducao.py
 python auditar_base.py
 python -m unittest discover -s tests -v
-```
-
-Windows PowerShell:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe verificar_reproducao.py
-.\.venv\Scripts\python.exe auditar_base.py
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-A instalação limpa a partir da internet e o fluxo CI precisam ser testados no
-ambiente de destino; a validação local descrita em `docs/VALIDACAO.md` usa as
-versões instaladas neste ambiente. A execução completa usa uma grade de
-1.542.072 células, computa caminhos em cinco divisões e requer vários GB de
-memória. O tempo varia conforme a máquina.
-
-## Executar tudo
-
-```bash
 python reproduzir.py
 ```
 
-O comando verifica os hashes, audita a seleção de poços, prepara os
-intervalos, reconstrói as camadas, reajusta o GPR e a acessibilidade,
-reexecuta a validação espacial, treina o modelo final, gera os mapas e as
-16 figuras e compila as tabelas. Ao final, executa a comparação numérica e
-salva `outputs/comparacao_referencia.json`.
+No PowerShell, crie o ambiente com `py -3.12 -m venv .venv` e execute os
+mesmos comandos usando `.\.venv\Scripts\python.exe` no lugar de `python`.
+O processamento usa uma grade de 1.542.072 células e pode exigir vários GB
+de memória. Uma nova execução sobrescreve os produtos gerados em `outputs/`
+e nas pastas `derived/`, `dados_derivados/` e `figuras/` de
+`study/independent_figures/`.
 
-A compilação fica em `outputs/base_compilada/`, com um manifesto de
-SHA-256 e contagens. A lista de colunas está em `docs/DADOS.md`. Para
-verificar novamente uma execução concluída:
+O executador verifica os insumos, reconstrói as camadas e validações, gera
+figuras e tabelas e compara os produtos com `reference/`. A compilação fica em
+`outputs/base_compilada/`; as figuras revisadas ficam em
+`outputs/figuras_revisadas/`. Para gerar somente estas últimas a partir de
+resultados existentes ou congelados, use `python gerar_figuras_revisadas.py`.
 
-```bash
-REPRO_CHECK=full python verificar_reproducao.py
-```
+O alvo é o cenário independente documentado no artigo, não uma reprodução
+exata da pilha geoespacial original baseada em GDAL. Em uma execução anterior
+com as versões fixadas no Windows, a comparação final não passou: ROC-AUC e
+precisão média foram 0,60337 e 0,26807, respectivamente, contra 0,60256 e
+0,27771 na referência. A causa da diferença entre ambientes ainda não foi
+estabelecida; o verificador mantém as tolerâncias originais.
 
-No PowerShell, use `$env:REPRO_CHECK = 'full'` antes do comando e
-`Remove-Item Env:REPRO_CHECK` depois. As métricas e rasters são comparados
-numericamente com tolerâncias documentadas; arquivos de figura podem mudar
-em bytes devido a versões, fontes ou metadados. O executador registra versões
-e plataforma em `outputs/ambiente.json`. As métricas OOF devem ser lidas com
-precisão de ida e volta (`float_precision='round_trip'` no pandas): pequenas
-diferenças de leitura de escores muito próximos podem alterar sua ordenação.
+## Interpretação dos resultados
 
-## Proveniência e compartilhamento
+A amostra contém 246 poços, dos quais 39 descobertas e 207 secos sem
+indícios. Foram atribuídos 2.442 registros geoquímicos às duas formações;
+2.411 tiveram a base estimada. O regressor de espessura foi ajustado com
+nove intervalos de quatro poços. Registros de planilhas podem incluir
+repetições e não devem ser tratados automaticamente como amostras independentes.
 
-O manifesto `manifesto_insumos.json` registra tamanho e SHA-256 de cada
-entrada congelada. O arquivo histórico `study/drive_src/input_manifest.json`
-preserva caminhos de origem informados pelo projeto; esses caminhos não são
-necessários para executar a cópia.
+Os escores são medidas relativas de favorabilidade, não probabilidades
+calibradas de descoberta. A validação espacial não usa faixa de exclusão
+entre blocos. O recorte cartográfico é operacional e não foi confirmado como
+limite oficial da bacia; 245 dos 246 poços estão dentro dele. As fontes e os
+caminhos calculados por Dijkstra representam hipóteses do modelo, não rotas
+de migração comprovadas. A reprodução do cenário não valida, por si só, as
+hipóteses geológicas ou a acurácia da imputação.
 
-Os dados foram copiados do pacote de trabalho e incluem fontes atribuídas à
-ANP e arquivos do projeto. A existência de dados públicos **não comprova,
-por si só, autorização para redistribuir todas as planilhas e camadas**.
-Verifique a titularidade, os termos de acesso e as licenças antes de tornar
-o repositório público. Não foi atribuída uma licença aberta a arquivos cuja
-titularidade não foi estabelecida.
+As fontes informadas no artigo incluem o [Acervo de Dados da ANP](https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-tecnicos/acervo-de-dados)
+e o [ANP Terrestre/REATE](https://reate.cprm.gov.br/anp/TERRESTRE). A
+disponibilidade pública de uma fonte não determina, por si só, a licença
+de redistribuição de todos os arquivos derivados e planilhas aqui reunidos.
 
-Para publicar esta cópia no GitHub, crie um repositório vazio e privado,
-substitua o endereço abaixo pelo endereço desse repositório e execute:
+## Citação
 
-```bash
-git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-git push -u origin reproducao-pipeline
-```
-
-Esta cópia usa a branch `reproducao-pipeline`. A URL de exemplo não é um
-repositório real. A criação e o envio dependem da autenticação de quem possui
-a conta ou organização de destino.
+O artigo está disponível no link acima, sujeito às permissões do documento.
+Os dados bibliográficos de publicação e um identificador persistente desta
+versão do repositório ainda não estão definidos.

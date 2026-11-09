@@ -33,11 +33,6 @@
       "sha256": "8c42c119f450d0225411b1af94341bb72a7464a620bf20f028a05700f4d27d16"
     },
     {
-      "path": "study/drive_src/ablation_study_results.json",
-      "size": 407,
-      "sha256": "9b988698c3ca6d38211bb6f2ff9b1a1e987fdf1fb61c3f91562b32239fe74ef8"
-    },
-    {
       "path": "study/drive_src/audit_geo.py",
       "size": 5301,
       "sha256": "47d5e9384323ef952b9e031fa48a127be505485f0ea82846cd8e4f3766fd91e4"
@@ -48,64 +43,14 @@
       "sha256": "44f3a8f1de939c200d68238842d1fb6656f93a151b5e438e22f2600a36fd8c38"
     },
     {
-      "path": "study/drive_src/build_manuscript.py",
-      "size": 26385,
-      "sha256": "d8f28dd418767189160ab80b10fa1dc8b3bb4c8c4f427d0a0690ced56e7280a0"
-    },
-    {
-      "path": "study/drive_src/config.py",
-      "size": 1208,
-      "sha256": "d14291ec64830b3da8550f4efebe3de1d73e62a361740df03daf70c9fe527705"
-    },
-    {
-      "path": "study/drive_src/evaluation.py",
-      "size": 1411,
-      "sha256": "1f123c330be6908c9fdde664f79e952c928614dd2d2db169ff63cf6af2e7a276"
-    },
-    {
-      "path": "study/drive_src/generate_stage6_plots.py",
-      "size": 6776,
-      "sha256": "f1041753562d2849fbd002b257bc7c9eac20a09be289977e33afd199efd214d4"
-    },
-    {
       "path": "study/drive_src/gpr_charge.py",
       "size": 3720,
       "sha256": "06d8327912fede01bdc4741c3a50162d64165af606e9c0782cc1b36d82da8dfd"
     },
     {
-      "path": "study/drive_src/input_manifest.json",
-      "size": 5780,
-      "sha256": "b4e6c647750540598d997892228a8462db9cf8d35a7347e761256eb3280aa41c"
-    },
-    {
       "path": "study/drive_src/migration.py",
       "size": 5429,
       "sha256": "e4f7a5578da86282a38930fbaf74eee1bfb9eb309b03e3bdb23d231acda3de1c"
-    },
-    {
-      "path": "study/drive_src/model.py",
-      "size": 8341,
-      "sha256": "9c9b63fe8e61ea16582c55fbc199353ccc49629bf44dedee5675a0ceeed159ba"
-    },
-    {
-      "path": "study/drive_src/pipeline_metrics.json",
-      "size": 54943,
-      "sha256": "bc747884fd616cc0a7193b000eeb68cc23373fb5017dfb0be87a08bc43ebcfb9"
-    },
-    {
-      "path": "study/drive_src/run_ablation_study.py",
-      "size": 10418,
-      "sha256": "10392d1fbc73a12f68802ef4bf1139b0e5291ba002cf3d3e29c134b2f50b31bb"
-    },
-    {
-      "path": "study/drive_src/run_pipeline.py",
-      "size": 26514,
-      "sha256": "bfc13ee367df571ca86d0d17062cf83d874fd28a8b5cf0ebad60cb0bfc6b0f12"
-    },
-    {
-      "path": "study/drive_src/spatial_cv.py",
-      "size": 17980,
-      "sha256": "b7381c1cc66c8d2869cfecede7ddde0951dfc353a18def34486b071dcd9f78df"
     },
     {
       "path": "study/drive_src/stage1_charge.py",
@@ -116,26 +61,6 @@
       "path": "study/drive_src/wells.py",
       "size": 4681,
       "sha256": "d76ac81be407a7e1e5a8ed66fae634f862bb5edee4503f575ae8bf51fb7f8ee6"
-    },
-    {
-      "path": "study/boundary/hpm_review_bundle_design.md",
-      "size": 16572,
-      "sha256": "d5cc6d57bf391210d228cdc6a0369cbed5ec37867f2c811e79edf3506599601a"
-    },
-    {
-      "path": "study/boundary/limite_bacia_cristalino.dbf",
-      "size": 84,
-      "sha256": "8f3656cf2cdec580a72b3d4bc476ffa18b6414a60050c779a1172dcecbed7b66"
-    },
-    {
-      "path": "study/boundary/limite_bacia_cristalino.shp",
-      "size": 5268,
-      "sha256": "6f643c252f9201d1eec205cf8576d1f89db8e846d612f76951bd96803d44919d"
-    },
-    {
-      "path": "study/boundary/limite_bacia_cristalino.shx",
-      "size": 116,
-      "sha256": "8744b3161e2a8006af984c38325cf38644fdee5091a36206e362792763aa2df8"
     },
     {
       "path": "study/boundary/mascara_area.dbf",
@@ -233,11 +158,6 @@
       "sha256": "bc747884fd616cc0a7193b000eeb68cc23373fb5017dfb0be87a08bc43ebcfb9"
     },
     {
-      "path": "reference/Artigo_Sergipe_Pipeline_RF_Revisado.docx",
-      "size": 10023830,
-      "sha256": "321a0d7416576caf2f1d7049062592f90f99ca60d8645f1664f1f898eca729fc"
-    },
-    {
       "path": "reference/espessura_oof_por_poco.csv",
       "size": 509,
       "sha256": "690bb0592ed20082eeba238c2ea967ac2bf41c2d5acbbd2ae6dc9a977191e6cb"
@@ -253,24 +173,9 @@
       "sha256": "4de4b311f21255d03127f2ad424c9b684d2ffc1c8b45c5aebeb464b5c4ae0575"
     },
     {
-      "path": "reference/figuras_do_manuscrito/fig01_pocos_e_dominio.pdf",
-      "size": 92614,
-      "sha256": "29904d33d0c4657ce25cbc46913b8a24fe0958ac209c3250fd2130d3434b6a6d"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/fig01_pocos_e_dominio.png",
       "size": 884476,
       "sha256": "408b2248ebd24b8e7de0e26e20241a13a2a1842e8f5a716e751f1d1b14195be5"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig01_pocos_e_dominio.svg",
-      "size": 284627,
-      "sha256": "ea53aa3924ee57575246dbe10cab851eb51003c22e10bd0aa9c3de7606d893a3"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig02_fluxo_pipeline_independente.pdf",
-      "size": 25309,
-      "sha256": "83750ba615b6d6e7be4784999cf8996d27c9c4ab5656ebf093bcce6bff2b7877"
     },
     {
       "path": "reference/figuras_do_manuscrito/fig02_fluxo_pipeline_independente.png",
@@ -278,29 +183,9 @@
       "sha256": "b7b6108991e43339c66958e3513e8b7bf54e6335674b679c0be0094deabd2cdd"
     },
     {
-      "path": "reference/figuras_do_manuscrito/fig02_fluxo_pipeline_independente.svg",
-      "size": 10853,
-      "sha256": "7dee687e013b7a0ed63f59283ad85036958599cce3beee57a2e5654680dc255b"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig03_custos_dijkstra_reproducao.pdf",
-      "size": 317443,
-      "sha256": "46e19a1c93cbf6d426a870b3509ee9ccfeabbc891b0720603a28e601004a1c7f"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/fig03_custos_dijkstra_reproducao.png",
       "size": 964885,
       "sha256": "e07fadaadb47aec36e5d19d07568a2cf2b04e61f901e2f0e3a64ebc034d1f4b0"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig03_custos_dijkstra_reproducao.svg",
-      "size": 812014,
-      "sha256": "0d55e978b86eeea8290e67cc7d6da1183d5b5f76933026c00deb291a3dbdd9c6"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig04_acessibilidade_e_fontes_reproducao.pdf",
-      "size": 278909,
-      "sha256": "70efd4651d89849bb625393b6c03e1bbad5180e9799490d7433ccda7bcd921b7"
     },
     {
       "path": "reference/figuras_do_manuscrito/fig04_acessibilidade_e_fontes_reproducao.png",
@@ -308,29 +193,9 @@
       "sha256": "128c5dc9bddc7dc8c33c4b475e1c3a906981f9e3b043d2632415dcea498f5f9e"
     },
     {
-      "path": "reference/figuras_do_manuscrito/fig04_acessibilidade_e_fontes_reproducao.svg",
-      "size": 695477,
-      "sha256": "57d14fef0767e6db1f6b6952007e13dca20d1882ab15e45b7333054e2d9693e9"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig05_densidade_e_pesos.pdf",
-      "size": 172335,
-      "sha256": "e330a54e79ab585ba163bf28372da0b5841ec79bf70076960cea82043a6d05ce"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/fig05_densidade_e_pesos.png",
       "size": 565378,
       "sha256": "05b33fdfeeb8bbc1c5323975fb3e32a4e913eaa833cd1e55aaf7c5cf1d0d2eed"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig05_densidade_e_pesos.svg",
-      "size": 354576,
-      "sha256": "c3720ad93061d671922fc621cc9fe1cc13ceec375587cd25bf3dc75d6c30a588"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig06_blocos_e_folds_reconstruidos.pdf",
-      "size": 35426,
-      "sha256": "651675a243679d7e6ab986eca2b2ff1ae84ae736b935f0bb13713f6d80887188"
     },
     {
       "path": "reference/figuras_do_manuscrito/fig06_blocos_e_folds_reconstruidos.png",
@@ -338,29 +203,9 @@
       "sha256": "a95751561d8e6bba3d68c038b61c66e60ed0afa25d9e81ef2ad4cf9c62c2b1cd"
     },
     {
-      "path": "reference/figuras_do_manuscrito/fig06_blocos_e_folds_reconstruidos.svg",
-      "size": 88803,
-      "sha256": "b7c373835adaf5eef683e9efeaba56706414e945dfa3c66e4bcb36d0a541f2e5"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig07_roc_precision_recall_independente.pdf",
-      "size": 23911,
-      "sha256": "70f247e2b6c1d366d5888059adfae7b3c40996584f2b7124b874b3e6350d07a4"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/fig07_roc_precision_recall_independente.png",
       "size": 227907,
       "sha256": "d6b38566169dc15f313ac85d5b3e89297262071a837c37b1944888ad923e1fca"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig07_roc_precision_recall_independente.svg",
-      "size": 27398,
-      "sha256": "6020ed1b03425cd582141eda157b08c65d7d30f26e146e1b5e3de5df6d61e437"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig08_ordenacao_acumulada_independente.pdf",
-      "size": 20092,
-      "sha256": "a9c4cd0b11180a4d9fd811b376eb8a19cb32da717a71cbbd1dfdd4f1df8101a3"
     },
     {
       "path": "reference/figuras_do_manuscrito/fig08_ordenacao_acumulada_independente.png",
@@ -368,29 +213,9 @@
       "sha256": "62dc80d12a3d86780ca40d81011df80a01b363ac91eb9865880468cc24da0b42"
     },
     {
-      "path": "reference/figuras_do_manuscrito/fig08_ordenacao_acumulada_independente.svg",
-      "size": 15527,
-      "sha256": "18308e85a0e8ea54e1ae493b1ac8f5bdea3d897cb20fc5ec0d9ae168bfb63cd6"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig09_shapley_independente.pdf",
-      "size": 310685,
-      "sha256": "b4942b685ef8761a8525f3c416f96b39aca309f6b12f8dcfd3eb7b0e354ab848"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/fig09_shapley_independente.png",
       "size": 495953,
       "sha256": "77beb7067c8ee44b8dda390acc687be18b3ddd14e7bd00df1d1804fa7fe73c38"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig09_shapley_independente.svg",
-      "size": 426387,
-      "sha256": "cc3af58dc5c4e16f9356b3c68b112ba9e4586888825ed0db75051a22891291ea"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig10_escore_e_suporte_independentes.pdf",
-      "size": 863196,
-      "sha256": "5de58501ab0929be8bd2a1ff61bff932b35a765cb3735e44187c8c18175fdf86"
     },
     {
       "path": "reference/figuras_do_manuscrito/fig10_escore_e_suporte_independentes.png",
@@ -398,29 +223,9 @@
       "sha256": "b127ffafbd0352c4b69d71a220b9da0e7f6dd70dc1d2d6b5d517a04959dc7e9f"
     },
     {
-      "path": "reference/figuras_do_manuscrito/fig10_escore_e_suporte_independentes.svg",
-      "size": 1386533,
-      "sha256": "8b0c958795fb2fa1bedb8e8f66db1713b83722a9d36938f5f0415c90e91af612"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS1_gpr_formacoes_reproducao.pdf",
-      "size": 344139,
-      "sha256": "6a672aef624f5e1def5c050f4af7d3ee46e1c0445aa860bf772c7c08a3e81e53"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/figS1_gpr_formacoes_reproducao.png",
       "size": 946070,
       "sha256": "1081339f9d219967f78919204afa7f3d7ddcae743294ae5425b03b00066601b3"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS1_gpr_formacoes_reproducao.svg",
-      "size": 648326,
-      "sha256": "4fce6623ac8db2ebba7033e8f810311b7a831c4c8cd4fb64b941f4f7cf77a931"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS2_dependencias_shapley_independentes.pdf",
-      "size": 204839,
-      "sha256": "dc6dc93c658349aff8f80cc104dee47482b901cf4686c6e7feaf93d33204c8b5"
     },
     {
       "path": "reference/figuras_do_manuscrito/figS2_dependencias_shapley_independentes.png",
@@ -428,29 +233,9 @@
       "sha256": "b342ea7bbab42cb71dd3920621fb95767ecad9f304a0eb34927ce273d686a06c"
     },
     {
-      "path": "reference/figuras_do_manuscrito/figS2_dependencias_shapley_independentes.svg",
-      "size": 384490,
-      "sha256": "db7bedb8ebc278f73374118d3ab1e1dafc9bfcd8786e1de464a6131b7b738cf1"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS3_suporte_independente.pdf",
-      "size": 381753,
-      "sha256": "dcbc32dd6a91fced91d8c2d5deddb19d0638984af7be4edd1298e67d3ba1023f"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/figS3_suporte_independente.png",
       "size": 847132,
       "sha256": "c0946373492e3abf926179a00af38983906f6b57e25cdfc0476bc5fbb0083c69"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS3_suporte_independente.svg",
-      "size": 747758,
-      "sha256": "bc03362290adc9e8a26b307b93033f8c3597927039e4220f4c235accaf3b3106"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS4_quadrantes_independentes.pdf",
-      "size": 260889,
-      "sha256": "abd9456d7ba28e40dcb513db8d33e313dae3316e10e8c70d13d35cbf1d15df4c"
     },
     {
       "path": "reference/figuras_do_manuscrito/figS4_quadrantes_independentes.png",
@@ -458,29 +243,9 @@
       "sha256": "116ddb8ef420b250f9b2ace9a16659413c3871bb0c4f6a681fda6089d83f2f65"
     },
     {
-      "path": "reference/figuras_do_manuscrito/figS4_quadrantes_independentes.svg",
-      "size": 451645,
-      "sha256": "bbb27c482ebb7a2ae2656bfe81f7d85778fe77f06503989f4eeb83b44470db82"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS5_validacao_espessura_rf.pdf",
-      "size": 24815,
-      "sha256": "1106fced449618f78a13409acb5ae0f77bd98991c7f5ddf99914723405bd17f6"
-    },
-    {
       "path": "reference/figuras_do_manuscrito/figS5_validacao_espessura_rf.png",
       "size": 298346,
       "sha256": "da0ecb9847ae0518841b3a292005635e04de6f8fbe1b34f188e66203e2d01592"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS5_validacao_espessura_rf.svg",
-      "size": 29334,
-      "sha256": "d67c01b8808011220e1e4cf4b7ce87f2121fdb94183b672f186185d67db7d76d"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS6_cobertura_imputacao_rf.pdf",
-      "size": 29071,
-      "sha256": "fcd11116e86e89261431882dd93f56b6752a81158709147c939e550585e0ac76"
     },
     {
       "path": "reference/figuras_do_manuscrito/figS6_cobertura_imputacao_rf.png",
@@ -488,29 +253,14 @@
       "sha256": "711378b38e56b5f18cb0b1abe3428ecb81afaea8e0898db942cdcf900cdbd042"
     },
     {
-      "path": "reference/figuras_do_manuscrito/figS6_cobertura_imputacao_rf.svg",
-      "size": 42918,
-      "sha256": "3ab8bf2406965c35386be6a1f0e3c5f7eaba407bb4eebfe829256051718f2cc8"
-    },
-    {
       "path": "reference/imputacao_rf_metadados.json",
       "size": 4978,
       "sha256": "049e9269470ddb06a676d5769318a2d19dc16edeaa6811690b7fe4e0ca668f86"
     },
     {
-      "path": "reference/instrucoes_pacote_original.md",
-      "size": 2409,
-      "sha256": "68452ed970b915b4b61a0fefb9c30edbbceb9e9b1ace545602f86db088d0f3e0"
-    },
-    {
       "path": "reference/intervalos_medidos_treino_rf.csv",
       "size": 692,
       "sha256": "ca2e5e920a3c919cf082df5847d4580305ef691b1fbcfea1b5369495d463c49e"
-    },
-    {
-      "path": "reference/manifesto_completo_pacote_origem.txt",
-      "size": 18563,
-      "sha256": "5641d318dc670bde6d0b194091712566b35598e8b9a6d28b58dd6596c1593fa5"
     },
     {
       "path": "reference/mapa_independente_metadados.json",

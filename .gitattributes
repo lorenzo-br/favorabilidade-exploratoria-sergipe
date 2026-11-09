@@ -1,0 +1,2 @@
+# Arquivos de texto devem conservar os bytes usados pelos manifestos SHA-256.
+* text=auto eol=lf
