@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Ao utilizar este material, cite o repositório e o artigo associado."
+type: software
+title: "Favorabilidade exploratória na Bacia de Sergipe: material computacional"
+authors:
+  - family-names: Ansolin
+    given-names: Lorenzo Leopoldino
+  - family-names: Grtezak
+    given-names: Kenny Douglas
+  - family-names: Goytia Mejia
+    given-names: Rodrigo Ivan
+version: 0.1.0
+url: "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
+repository-code: "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
+keywords:
+  - Sergipe
+  - prospectivity mapping
+  - geochemistry
+  - spatial cross-validation
+preferred-citation:
+  type: unpublished
+  title: "Um Arcabouço Computacional em Dois Estágios para Mapeamento de Favorabilidade Exploratória com Dados Públicos Geoquímicos e Geofísicos: Aplicação na Bacia de Sergipe"
+  authors:
+    - family-names: Ansolin
+      given-names: Lorenzo Leopoldino
+    - family-names: Grtezak
+      given-names: Kenny Douglas
+    - family-names: Goytia Mejia
+      given-names: Rodrigo Ivan
+  url: "https://docs.google.com/document/d/1qm6jm8MaA75rMDPVSypS7P4Tj359lPxhiBCj-FUu2ik/edit"

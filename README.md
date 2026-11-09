@@ -1,8 +1,10 @@
 # Favorabilidade exploratória na Bacia de Sergipe
 
-Código e dados para reproduzir o estudo [Um Arcabouço Computacional em Dois
+Material computacional associado ao artigo [Um Arcabouço Computacional em Dois
 Estágios para Mapeamento de Favorabilidade Exploratória com Dados Públicos
 Geoquímicos e Geofísicos: Aplicação na Bacia de Sergipe](https://docs.google.com/document/d/1qm6jm8MaA75rMDPVSypS7P4Tj359lPxhiBCj-FUu2ik/edit).
+Lorenzo Leopoldino Ansolin, Kenny Douglas Grtezak e Rodrigo Ivan Goytia Mejia.
+
 O fluxo integra dados geoquímicos, estruturais e geofísicos; estima a
 espessura dos intervalos amostrados por Random Forest, interpola indicadores
 por processos gaussianos, calcula acessibilidade por Dijkstra e ajusta um
@@ -12,17 +14,13 @@ classificador Random Forest. A avaliação usa cinco grupos de blocos espaciais.
 
 | Caminho | Conteúdo |
 |---|---|
-| `reproduzir.py` | Executa o processamento, as figuras e as verificações. |
-| `requirements.txt` | Versões das dependências Python. |
-| `study/` | Código do estudo, dados de entrada e camadas de referência históricas necessárias ao fluxo. |
-| `data/base_compilada/` | Tabelas de dados e resultados congelados, com manifesto e contagens. |
-| `reference/` | Predições, mapas, metadados e figuras de referência para comparação. |
-| `manifesto_insumos.json` | Tamanhos e hashes SHA-256 dos insumos e referências utilizados na verificação. |
-| `tests/` | Testes de regras geoquímicas, distâncias no grafo e seleção de fontes. |
-
-Os nomes das figuras em `reference/figuras_do_manuscrito/` seguem a
-numeração da versão em que foram geradas e não coincidem integralmente com a
-numeração do artigo final.
+| [`reproduzir.py`](reproduzir.py) | Executa o processamento, as figuras e as verificações. |
+| [`requirements.txt`](requirements.txt) | Versões das dependências Python. |
+| [`study/`](study/) | Código do estudo, dados de entrada e camadas de referência históricas necessárias ao fluxo. |
+| [`data/base_compilada/`](data/base_compilada/) | Tabelas de dados e resultados congelados, com manifesto e contagens. |
+| [`reference/`](reference/) | Predições, mapas, metadados e figuras de referência para comparação. |
+| [`manifesto_insumos.json`](manifesto_insumos.json) | Tamanhos e hashes SHA-256 dos insumos e referências utilizados na verificação. |
+| [`tests/`](tests/) | Testes de regras geoquímicas, distâncias no grafo e seleção de fontes. |
 
 Em `data/base_compilada/`, `pocos_classificados.csv` contém a população de
 poços; `intervalos_geoquimicos.csv`, os registros e indicadores de
@@ -36,6 +34,13 @@ em `study/drive_src/`, e os dados espaciais em
 
 ## Instalação e reprodução
 
+Clone o repositório e entre na pasta:
+
+```bash
+git clone https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe.git
+cd favorabilidade-exploratoria-sergipe
+```
+
 Use Python 3.12 e crie um ambiente virtual. Em Linux ou macOS:
 
 ```bash
@@ -48,18 +53,37 @@ python -m unittest discover -s tests -v
 python reproduzir.py
 ```
 
-No PowerShell, crie o ambiente com `py -3.12 -m venv .venv` e execute os
-mesmos comandos usando `.\.venv\Scripts\python.exe` no lugar de `python`.
+No Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe verificar_reproducao.py
+.\.venv\Scripts\python.exe auditar_base.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe reproduzir.py
+```
+
 O processamento usa uma grade de 1.542.072 células e pode exigir vários GB
 de memória. Uma nova execução sobrescreve os produtos gerados em `outputs/`
 e nas pastas `derived/`, `dados_derivados/` e `figuras/` de
 `study/independent_figures/`.
 
 O executador verifica os insumos, reconstrói as camadas e validações, gera
-figuras e tabelas e compara os produtos com `reference/`. A compilação fica em
-`outputs/base_compilada/`; as figuras revisadas ficam em
-`outputs/figuras_revisadas/`. Para gerar somente estas últimas a partir de
-resultados existentes ou congelados, use `python gerar_figuras_revisadas.py`.
+figuras e tabelas e compara os produtos com `reference/`.
+
+| Produto gerado | Local |
+|---|---|
+| Tabelas compiladas e manifesto | `outputs/base_compilada/` |
+| Mapas GeoTIFF, predições e metadados | `study/independent_figures/dados_derivados/` |
+| Figuras em PNG, PDF e SVG | `study/independent_figures/figuras/` |
+| Figuras 9 e 10 revisadas | `outputs/figuras_revisadas/` |
+| Ambiente da execução | `outputs/ambiente.json` |
+| Comparação numérica, gravada após aprovação | `outputs/comparacao_referencia.json` |
+
+Para gerar somente as figuras revisadas a partir de resultados existentes ou
+congelados, use `python gerar_figuras_revisadas.py`. O executador completo só
+chega a essa etapa se a comparação numérica anterior passar.
 
 O alvo é o cenário independente documentado no artigo, não uma reprodução
 exata da pilha geoespacial original baseada em GDAL. Em uma execução anterior
@@ -67,6 +91,25 @@ com as versões fixadas no Windows, a comparação final não passou: ROC-AUC e
 precisão média foram 0,60337 e 0,26807, respectivamente, contra 0,60256 e
 0,27771 na referência. A causa da diferença entre ambientes ainda não foi
 estabelecida; o verificador mantém as tolerâncias originais.
+
+## Figuras do artigo
+
+Os arquivos de referência conservam a numeração original. A tabela relaciona
+os assuntos das figuras do artigo aos arquivos disponíveis; a identidade
+visual com as imagens incorporadas ao artigo não foi verificada.
+
+| Figura no artigo | Assunto | Referência disponível |
+|---|---|---|
+| 1 | Poços e falhas | [Poços e domínio](reference/figuras_do_manuscrito/fig01_pocos_e_dominio.png) |
+| 2 | Fluxo de processamento | [Fluxo](reference/figuras_do_manuscrito/fig02_fluxo_pipeline_independente.png) |
+| 3 | Estimativa de espessura | [Avaliação do regressor](reference/figuras_do_manuscrito/figS5_validacao_espessura_rf.png), material relacionado; correspondência a confirmar |
+| 4 | Custos relativos e acumulados | [Dijkstra](reference/figuras_do_manuscrito/fig03_custos_dijkstra_reproducao.png) |
+| 5 | Acessibilidade e fontes | [Acessibilidade](reference/figuras_do_manuscrito/fig04_acessibilidade_e_fontes_reproducao.png) |
+| 6 | Densidade e pesos | [Densidade dos poços](reference/figuras_do_manuscrito/fig05_densidade_e_pesos.png) |
+| 7 | Blocos espaciais | [Blocos e grupos](reference/figuras_do_manuscrito/fig06_blocos_e_folds_reconstruidos.png) |
+| 8 | ROC e precisão–revocação | [Curvas de desempenho](reference/figuras_do_manuscrito/fig07_roc_precision_recall_independente.png) |
+| 9 | Contribuições dos atributos | [Shapley](reference/figuras_do_manuscrito/fig09_shapley_independente.png); apresentação revisada gerada em `outputs/figuras_revisadas/` |
+| 10 | Favorabilidade e suporte | [Mapas de referência](reference/figuras_do_manuscrito/fig10_escore_e_suporte_independentes.png); apresentações revisadas geradas em `outputs/figuras_revisadas/` |
 
 ## Interpretação dos resultados
 
@@ -85,12 +128,18 @@ de migração comprovadas. A reprodução do cenário não valida, por si só, a
 hipóteses geológicas ou a acurácia da imputação.
 
 As fontes informadas no artigo incluem o [Acervo de Dados da ANP](https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-tecnicos/acervo-de-dados)
-e o [ANP Terrestre/REATE](https://reate.cprm.gov.br/anp/TERRESTRE). A
-disponibilidade pública de uma fonte não determina, por si só, a licença
-de redistribuição de todos os arquivos derivados e planilhas aqui reunidos.
+e o [ANP Terrestre/REATE](https://reate.cprm.gov.br/anp/TERRESTRE).
+
+## Termos de uso
+
+Ainda não foi atribuída uma licença aberta ao código deste repositório. Os
+dados de terceiros estão sujeitos aos termos de suas fontes; sua disponibilidade
+pública não estabelece, por si só, permissão de redistribuição de todas as
+planilhas e produtos derivados aqui reunidos.
 
 ## Citação
 
-O artigo está disponível no link acima, sujeito às permissões do documento.
-Os dados bibliográficos de publicação e um identificador persistente desta
-versão do repositório ainda não estão definidos.
+Os metadados de citação estão em [`CITATION.cff`](CITATION.cff). A versão
+`v0.1.0` identifica este conjunto de código e dados; ela não certifica a
+reprodução numérica descrita acima. Os dados de publicação do artigo e um DOI
+para o repositório ainda não estão definidos.
