@@ -9,7 +9,8 @@ authors:
     given-names: Kenny Douglas
   - family-names: Goytia Mejia
     given-names: Rodrigo Ivan
-version: 0.1.0
+version: 0.1.1
+license: MIT
 url: "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
 repository-code: "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
 keywords:

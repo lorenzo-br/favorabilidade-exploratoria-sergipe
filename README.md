@@ -132,14 +132,15 @@ e o [ANP Terrestre/REATE](https://reate.cprm.gov.br/anp/TERRESTRE).
 
 ## Termos de uso
 
-Ainda não foi atribuída uma licença aberta ao código deste repositório. Os
-dados de terceiros estão sujeitos aos termos de suas fontes; sua disponibilidade
-pública não estabelece, por si só, permissão de redistribuição de todas as
-planilhas e produtos derivados aqui reunidos.
+O código e a documentação de autoria dos responsáveis pelo projeto são
+disponibilizados sob a [licença MIT](LICENSE). Essa licença não se aplica aos
+dados, planilhas, mapas, figuras e demais materiais de terceiros, que mantêm
+os termos de suas fontes. A disponibilidade pública desses materiais não
+estabelece, por si só, permissão de redistribuição.
 
 ## Citação
 
 Os metadados de citação estão em [`CITATION.cff`](CITATION.cff). A versão
-`v0.1.0` identifica este conjunto de código e dados; ela não certifica a
+`v0.1.1` identifica este conjunto de código e dados; ela não certifica a
 reprodução numérica descrita acima. Os dados de publicação do artigo e um DOI
 para o repositório ainda não estão definidos.
