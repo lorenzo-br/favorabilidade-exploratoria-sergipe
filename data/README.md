@@ -2,22 +2,39 @@
 
 Os CSVs de [`base_compilada/`](base_compilada/) usam UTF-8, vírgula como
 separador e ponto decimal. Campos vazios representam valores ausentes.
+Os indicadores booleanos usam `True` e `False`. Identificadores de poços e
+nomes de classes, formações e planilhas são campos de texto. Contagens,
+índices de grade, `fold` e `Target` são inteiros.
 As coordenadas analíticas projetadas em metros usam SIRGAS 2000 / UTM zona 24S
-(EPSG:31984). Os campos originais `X` e `Y` da auditoria preservam as
-coordenadas de origem, inclusive quando divergem da reprojeção.
+(EPSG:31984).
 O [manifesto](base_compilada/manifesto_base.json) registra a quantidade de
-linhas e o hash de cada tabela.
-O [esquema CSVW](base_compilada/csvw-metadata.json) registra nomes exatos,
-tipos, nulos, unidades e chaves para leitura automatizada.
+linhas e o SHA-256 de cada tabela compilada.
 
 ## Poços e avaliação espacial
 
-| Arquivo | Campos e interpretação |
-|---|---|
-| `pocos_classificados.csv` | Uma linha por `well_id`. `x_utm` e `y_utm` são leste e norte. `Target=1` indica descoberta (`discoveries`) e `Target=0` indica seco sem indícios (`barren_dry`). |
-| `predicoes_oof.csv` | Uma predição de teste por `well_id`. `fold` é o grupo de teste (0 a 4), dado por `(floor(x_utm/15000) + floor(y_utm/15000)) % 5`. `escore_oof_experimento_independente` é o escore do modelo treinado nos outros quatro grupos. |
-| `atributos_do_classificador.csv` | Entradas do ajuste final, uma linha por `well_id`. `Charge_Access` e `Fault_Density` são índices relativos. `Dist_Fault`, `Isopach` e `Basement_Depth` representam distância às falhas, espessura sedimentar e profundidade do embasamento em metros. |
-| `contribuicoes_shapley.csv` | Uma linha por `well_id`, com contribuições assinadas nas colunas dos cinco atributos. `base_value` é o escore esperado na distribuição de referência. Sua soma com as contribuições resulta em `prediction`, o escore do classificador ajustado à base completa naquele poço. |
+Cada tabela desta seção tem uma linha por `well_id`. Use essa coluna para
+cruzar predições, atributos e contribuições com o cadastro de poços
+classificados. Quando presentes, `x_utm` e `y_utm` são as coordenadas leste e
+norte em metros, e `Target` é a classe observada do poço.
+
+- [`pocos_classificados.csv`](base_compilada/pocos_classificados.csv) contém o
+  cadastro de modelagem. Em `population`, `discoveries` é a classe positiva
+  (`Target=1`) e `barren_dry` indica poço seco sem indícios (`Target=0`).
+- [`predicoes_oof.csv`](base_compilada/predicoes_oof.csv) contém as predições
+  de teste. `fold` é o grupo espacial (0 a 4), calculado por
+  `(floor(x_utm/15000) + floor(y_utm/15000)) % 5`.
+  `escore_oof_experimento_independente` é o escore do modelo treinado nos
+  outros quatro grupos.
+- [`atributos_do_classificador.csv`](base_compilada/atributos_do_classificador.csv)
+  contém as entradas do ajuste final. `Charge_Access` é o índice relativo de
+  acessibilidade da carga e `Fault_Density` é o índice relativo de densidade de
+  falhas. `Dist_Fault`, `Isopach` e `Basement_Depth` indicam, em metros, distância
+  às falhas, espessura sedimentar e profundidade do embasamento.
+- [`contribuicoes_shapley.csv`](base_compilada/contribuicoes_shapley.csv) usa os
+  mesmos cinco nomes de atributos para as contribuições assinadas ao escore.
+  `base_value` é o escore esperado na distribuição de referência. A soma de
+  `base_value` e das contribuições dá `prediction`, o escore do classificador
+  ajustado à base completa naquele poço.
 
 ## Geoquímica e espessuras
 
@@ -25,25 +42,75 @@ tipos, nulos, unidades e chaves para leitura automatizada.
 geoquímicas. Para cruzar com `well_id`, use a função
 [`normalize_well_name`](../study/drive_src/stage1_charge.py), que padroniza
 maiúsculas e remove pontuação e zeros à esquerda nos trechos numéricos.
-A cobertura geoquímica inclui poços
-além da amostra de classificação.
+A cobertura geoquímica inclui poços além da amostra de classificação.
 
-| Arquivo | Campos e interpretação |
-|---|---|
-| `intervalos_geoquimicos.csv` | Uma linha por registro de planilha, com `Topo` e `Base` em metros e coordenadas `X`, `Y`. `S1` e `S2` estão em mg HC/g de rocha, `Tmax` em °C e `Ro` em %. `src_name` identifica a planilha, com `bloco` para `bloco_map_v3.xlsx`. `Source_Unit` indica Coqueiro Seco, Muribeca ou Outras. |
-| `intervalos_medidos_treino.csv` | Nove intervalos de quatro poços, com profundidades, formação, coordenadas e `espessura_medida` em metros. |
-| `validacao_espessura_por_poco.csv` | Uma linha por intervalo medido, com `topo_m` e `observado_m`, a predição `estimado_rf_m` com exclusão do poço e duas referências de comparação da Figura S5, `constante_10m_m` e `mediana_treino_m`. |
-| `auditoria_de_coordenadas.csv` | Coordenadas originais `X` e `Y`, coordenadas geográficas `LATITUDE` e `LONGITUDE` em graus decimais, sua reprojeção `x_geografico` e `y_geografico` e coordenadas do cadastro `x_utm`, `y_utm`. Os campos `dif_*` medem diferenças em metros. `excluido_geoq_inconsistencia` registra a exclusão da geoquímica e das referências estratigráficas. |
-| `controles_coqueiro_seco.csv`, `controles_muribeca.csv` | Um valor agregado por poço e formação. `SPI_total` soma `(S1 + S2) × ρ × espessura / 1000`. `Q_exp` é o `Q_proxy` do artigo, que substitui `S2` por `S2 × TR` nessa soma. O código usa densidade `ρ = 2,45` e calcula a razão de transformação `TR` por intervalo. |
-| `fold_<n>_<formação>_controles.csv` | Mesmos campos dos controles, recalculados para cada grupo de treino. |
-| `fontes_dijkstra.csv` | Índices de grade `linha` e `coluna` iniciados em zero no canto noroeste, coordenadas do centro da célula e distância em km ao controle geoquímico mais próximo. |
+Nas tabelas de intervalos, `Topo` e `Base` são profundidades em metros, `X`
+e `Y` são leste e norte em metros e `Source_Unit` é a formação atribuída.
 
-Na tabela de intervalos, `base_missing_raw` indica base ausente na fonte,
-`base_imputada_rf` identifica a substituição pelo regressor e
-`base_zero_substituida` indica tratamento do intervalo com base igual ao
-topo. Para obter os 2.411 registros imputados do artigo, conte
+- [`intervalos_geoquimicos.csv`](base_compilada/intervalos_geoquimicos.csv)
+  tem uma linha por registro de planilha. `S1` mede hidrocarbonetos livres e
+  `S2` mede o potencial de geração, ambos em mg de hidrocarbonetos por g de
+  rocha. `Tmax` é a temperatura do pico de `S2` em °C e `Ro` é a reflectância
+  da vitrinita em %. `src_name` identifica a planilha, com `bloco` para
+  `bloco_map_v3.xlsx`. Os valores de `Source_Unit` são Coqueiro Seco, Muribeca
+  e Outras. `Topo`, `Base`, `S1`, `S2`, `Tmax` e `Ro` podem estar vazios.
+- [`intervalos_medidos_treino.csv`](base_compilada/intervalos_medidos_treino.csv)
+  reúne nove intervalos de quatro poços. A combinação de `Poco`, `Topo`, `Base`
+  e `Source_Unit` identifica cada intervalo. `espessura_medida` é a espessura
+  do intervalo em metros.
+- [`validacao_espessura_por_poco.csv`](base_compilada/validacao_espessura_por_poco.csv)
+  tem uma linha por intervalo testado. `poco` identifica o poço, `topo_m`
+  indica a profundidade do topo e `formacao` registra a formação.
+  `observado_m` é a espessura medida e `estimado_rf_m` é a espessura predita
+  com exclusão do poço. `constante_10m_m` e `mediana_treino_m` registram as
+  referências de comparação da Figura S5. Profundidades e espessuras estão
+  em metros.
+
+Em `intervalos_geoquimicos.csv`, `base_missing_raw` indica que a base estava
+ausente na fonte, `base_imputada_rf` indica que ela foi estimada pelo regressor
+e `base_zero_substituida` identifica os casos em que a base original coincidia
+com o topo. Para obter os 2.411 registros imputados do artigo, conte
 `base_imputada_rf=True` apenas em Coqueiro Seco e Muribeca. As linhas de
-`Outras` documentam a base geoquímica anterior ao filtro por formação.
+`Outras` documentam a base anterior ao filtro por formação.
+
+## Auditoria de coordenadas
+
+Em [`auditoria_de_coordenadas.csv`](base_compilada/auditoria_de_coordenadas.csv),
+`Norm_Poco` é a chave única do poço na auditoria e `Poco` é o identificador usado
+nas tabelas geoquímicas. `key` é o identificador normalizado no cadastro,
+usado para encontrar `well_id`. Os campos do cadastro podem ficar vazios quando
+o cruzamento não encontra um poço correspondente.
+
+| Campo | Significado |
+|---|---|
+| `X`, `Y` | Coordenadas de origem em metros, preservadas para comparação. |
+| `LATITUDE`, `LONGITUDE` | Coordenadas de origem em graus decimais. |
+| `x_geografico`, `y_geografico` | Coordenadas leste e norte obtidas pela reprojeção de `LONGITUDE` e `LATITUDE` para EPSG:31984. |
+| `x_utm`, `y_utm` | Coordenadas leste e norte do cadastro em metros. |
+| `dif_xy_geografico_m` | Distância em metros entre `X`, `Y` e a posição reprojetada. |
+| `dif_anp_geografico_m` | Distância em metros entre a posição do cadastro e a reprojetada. |
+| `excluido_geoq_inconsistencia` | Indica exclusão da geoquímica e das referências estratigráficas por divergência superior a 1 km em relação ao cadastro. |
+
+## Controles geoquímicos e fontes de Dijkstra
+
+[`controles_coqueiro_seco.csv`](base_compilada/controles_coqueiro_seco.csv) e
+[`controles_muribeca.csv`](base_compilada/controles_muribeca.csv) têm uma linha
+por `Poco` em cada formação. `X` e `Y` são leste e norte em metros.
+`SPI_total` soma `(S1 + S2) × ρ × espessura / 1000` por poço. `Q_exp` é o
+`Q_proxy` do artigo, que substitui `S2` por `S2 × TR` nessa soma. O código usa
+densidade `ρ = 2,45` e calcula a razão de transformação `TR` por intervalo.
+
+Os arquivos `fold_<n>_coqueiro_controles.csv` e
+`fold_<n>_muribeca_controles.csv`, com `<n>` de 0 a 4, têm os mesmos campos.
+Cada par contém os controles recalculados com os dados de treino da rodada
+em que o grupo `<n>` foi reservado para teste.
+
+Em [`fontes_dijkstra.csv`](base_compilada/fontes_dijkstra.csv), o par `linha`,
+`coluna` identifica cada célula-fonte. Os dois índices começam em zero no canto
+noroeste. `linha` cresce para o sul e `coluna` cresce para o leste.
+`x_utm_m` e `y_utm_m` são as coordenadas do centro da célula em metros.
+`distancia_controle_mais_proximo_km` é a distância desse centro ao controle
+geoquímico mais próximo em quilômetros.
 
 ## Camadas
 
@@ -54,8 +121,10 @@ células cujo centro está fora do domínio. O recorte inclui 371.206 células, 
 somam 23.200,375 km². [`recorte_utilizado.geojson`](../reference/recorte_utilizado.geojson)
 contém a geometria de apresentação em longitude/latitude (WGS 84).
 [`quadrantes_grade_independente.csv`](../reference/quadrantes_grade_independente.csv)
-conta os centros de célula por faixa de escore (corte em 0,25) e suporte (corte
-em 0,35).
+usa `categoria` para identificar cada combinação de escore e suporte altos
+ou baixos (cortes em 0,25 e 0,35, respectivamente). `celulas` é a contagem de
+centros de célula na categoria e `percentual` é sua proporção em relação ao
+total do recorte, em %.
 
 ## Origem dos insumos
 

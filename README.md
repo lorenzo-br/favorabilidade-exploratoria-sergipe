@@ -16,9 +16,7 @@ Random Forest avaliado em cinco grupos de blocos espaciais.
 |---|---|
 | [`data/base_compilada/`](data/base_compilada/) | 21 tabelas CSV do estudo, com contagens e hashes SHA-256. |
 | [`data/README.md`](data/README.md) | Dicionário de campos, unidades, chaves e origem dos insumos. |
-| [`metadados.jsonld`](metadados.jsonld) | Catálogo DCAT em JSON-LD com autoria, cobertura, fontes, regras de acesso e links para os dados. |
-| [`csvw-metadata.json`](data/base_compilada/csvw-metadata.json) | Esquema CSVW das tabelas compiladas e da tabela de quadrantes, com tipos, chaves, nulos e unidades. |
-| [`reference/`](reference/) | GeoTIFFs de favorabilidade e suporte, recorte, quadrantes e metadados. Os GeoTIFFs com sufixo `_recorte_provisorio` correspondem ao domínio de apresentação. |
+| [`reference/`](reference/) | GeoTIFFs de favorabilidade e suporte, recorte e contagens por quadrante. Os GeoTIFFs com sufixo `_recorte_provisorio` correspondem ao domínio de apresentação. |
 | [`reference/figuras_do_manuscrito/`](reference/figuras_do_manuscrito/) | Figuras 1 a 10 extraídas do PDF do artigo e figuras S1 a S6 da versão suplementar. |
 | [`study/`](study/) | Código e insumos usados para reconstruir a base e recalcular os modelos. |
 | [`manifesto_insumos.json`](manifesto_insumos.json) | Tamanho e SHA-256 dos insumos e dos dados e figuras de referência. |
@@ -27,6 +25,28 @@ Os dados e figuras correspondem ao PDF `Artigo_Sergipe_ABNT_Revisado (1).pdf`
 (SHA-256 `5658906536d1f9a5ee8db032eb3dbc09e1de2a3f67e9ab7b907c8ab1381daa41`).
 As figuras suplementares foram conferidas com o documento *Material suplementar*
 da revisão `92e0a87`. As Figuras 2 e 3 são diagramas do manuscrito.
+
+## Acesso, citação e reúso
+
+O acesso à cópia privada no GitHub exige autorização. A seção
+[Origem dos insumos](data/README.md#origem-dos-insumos) identifica os arquivos
+usados no estudo e indica onde consultar as fontes da ANP e do REATE.
+
+Cite a versão dos dados junto à referência do artigo. Antes do depósito com DOI,
+a versão da base associada ao manuscrito pode ser citada assim.
+
+> Lorenzo Leopoldino Ansolin, Kenny Douglas Gretzkie, Rodrigo Ivan Goytia Mejia
+> e Gerson Fauth (2026). *Favorabilidade exploratória na Bacia de Sergipe: dados
+> e código do artigo*. Conjunto de dados, GitHub.
+> [Revisão `bb75d4b`](https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe/tree/bb75d4ba946a4230126bb562d32f675a9ef0cf14).
+
+Para a referência do artigo, a opção **Cite this repository** do GitHub usa o
+arquivo [`CITATION.cff`](CITATION.cff). Quando houver um depósito, cite o DOI
+da versão dos dados usada no artigo.
+
+O código e a documentação de autoria do projeto têm [licença MIT](LICENSE).
+Consulte os [direitos de reúso](data/README.md#direitos-de-reúso) para os termos
+dos componentes de terceiros, dos insumos e dos resultados derivados.
 
 ## Conferir os números do artigo
 
@@ -58,7 +78,10 @@ em ROC-AUC **0,6026** e precisão média **0,2777**.
 
 `python verificar_reproducao.py` verifica tamanhos e hashes.
 `python auditar_base.py` reconstrói a seleção de poços a partir do cadastro.
-`python -m unittest discover -s tests -v` executa os testes numéricos do fluxo.
+`python -m unittest discover -s tests -v` executa os testes numéricos e os de
+estrutura dos dados. Estes últimos usam o [catálogo DCAT](metadados.jsonld)
+e o [esquema CSVW](data/base_compilada/csvw-metadata.json) para conferir os
+arquivos, cabeçalhos, tipos e chaves.
 
 ## Recalcular a partir dos insumos
 
@@ -90,7 +113,7 @@ Diferenças nos últimos bits dos pesos podiam mudar as divisões das árvores.
 O módulo mantém o cálculo de referência em processadores com diferentes
 conjuntos de instruções.
 
-## Interpretação e termos de uso
+## Interpretação
 
 O escore mede favorabilidade relativa. O índice de suporte combina a
 distribuição dos controles com as variâncias preditivas dos GPRs.
@@ -98,30 +121,3 @@ O recorte é operacional e abrange 245 dos 246 poços. Os caminhos e as fontes
 de Dijkstra representam hipóteses do modelo. A imputação usa nove intervalos
 medidos em quatro poços. Registros de uma mesma planilha ou de planilhas
 diferentes podem representar amostras repetidas.
-
-## Princípios FAIR
-
-| Princípio | Aplicação ao conjunto de dados |
-|---|---|
-| Encontráveis | O catálogo DCAT, em português e inglês, registra o título, a autoria, as palavras-chave, a cobertura espacial e a relação com o artigo. O `CITATION.cff` reúne os metadados de citação. |
-| Acessíveis | Enquanto o repositório estiver privado, o acesso por HTTPS exige uma conta autorizada. O depósito da versão citável deve explicitar como acessar cada arquivo e manter os metadados disponíveis quando houver restrições aos dados. |
-| Interoperáveis | CSVW descreve os campos e relacionamentos dos CSVs. As camadas são disponibilizadas em GeoTIFF com EPSG:31984 e o recorte em GeoJSON com longitude e latitude. |
-| Reutilizáveis | O dicionário registra fontes, unidades, transformações e condições de reúso. Os manifestos e o fluxo de reprodução permitem conferir a versão dos insumos e reconstruir os resultados. |
-
-A cada versão, atualize o catálogo e o esquema junto dos dados. A suíte de
-testes confere se os metadados acompanham os arquivos, campos e chaves.
-
-Antes do depósito, confirme a licença dos dados derivados e os termos de
-redistribuição dos insumos. Cite o DOI da versão depositada e registre-o
-nos metadados de citação e no catálogo após sua emissão. O depósito em
-um repositório com preservação dos metadados, como o Zenodo, permite manter
-essa referência estável.
-[Princípios FAIR](https://www.gofair.foundation/fair-principles)
-· [DOI no Zenodo](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/)
-
-## Citação
-
-Os nomes e o título do artigo constam em [`CITATION.cff`](CITATION.cff).
-Na referência do conjunto de dados, use o DOI da versão depositada junto
-à referência do artigo. Antes do depósito, uma referência provisória pode
-usar o URL de uma revisão Git acessível aos leitores.
