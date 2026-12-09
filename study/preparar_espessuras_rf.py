@@ -131,13 +131,6 @@ for key in ['coqueiro','muribeca']:
     os.replace(D/('controles_'+key+'_controles.csv'),D/('controles_'+key+'.csv'))
 cols=['Poco','Topo','Base','X','Y','S1','S2','Tmax','Ro','src_name','Source_Unit','base_missing_raw','base_imputada_rf','base_zero_substituida']
 assigned[cols].to_csv(OUT/'intervalos_apos_imputacao_rf.csv',index=False)
-baseline=assign_stratigraphic_units(full,fulltables)
-comparison=[]
-for form in ['Coqueiro Seco','Muribeca']:
-    old=integrate_well_spi(baseline,form)[['Poco','Q_exp']].rename(columns={'Q_exp':'qexp_10m'})
-    new=integrate_well_spi(assigned,form)[['Poco','Q_exp']].rename(columns={'Q_exp':'qexp_rf'})
-    joined=old.merge(new,on='Poco',how='outer');joined.insert(0,'formacao',form);comparison.append(joined)
-pd.concat(comparison,ignore_index=True).to_csv(OUT/'qexp_rf_e_10m_coordenadas_corrigidas.csv',index=False)
 eligible=assigned.Source_Unit.isin(['Coqueiro Seco','Muribeca']);imputed=eligible&assigned.base_imputada_rf
 s2=assigned.S2.fillna(0).clip(lower=0);tmax=assigned.Tmax
 ro_primary=eligible&assigned.Ro.notna()&(assigned.Ro>0)&((s2<.2)|tmax.isna()|(tmax<300))
@@ -152,7 +145,6 @@ report={'mode':'experimental_por_solicitacao; nao validado para adocao final',
  'eligible_rows_with_ro':int((eligible&assigned.Ro.notna()&(assigned.Ro>0)).sum()),
  'eligible_rows_ro_primary':int(ro_primary.sum()),
  'observed_min_m':float(observed.espessura_medida.min()),'observed_max_m':float(observed.espessura_medida.max()),
- 'initial_eligible_missing_baseline':int(((baseline.Source_Unit.isin(['Coqueiro Seco','Muribeca']))&baseline.base_missing_raw).sum()),
  'all_imputed_rows':int(assigned.base_imputada_rf.sum()),'imputed_eligible_rows':int(imputed.sum()),'eligible_rows':int(eligible.sum()),
  'predicted_m':{'min':float(vals.min()),'median':float(np.median(vals)),'max':float(vals.max())},
  'nearest_measured_well_km':{'median':float(np.median(dist)),'p90':float(np.percentile(dist,90)),'max':float(dist.max())},

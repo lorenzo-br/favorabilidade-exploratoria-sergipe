@@ -5,7 +5,7 @@
     "X e Y são coordenadas projetadas do cenário independente em SIRGAS 2000 / UTM 24S, em metros.",
     "Base e Topo representam intervalos amostrados em metros; uma base estimada é topo mais espessura prevista.",
     "As linhas de diferentes planilhas foram preservadas; coincidências são candidatas a duplicidade, não duplicatas comprovadas.",
-    "Valores em tabelas históricas e premissas de origem e uso devem ser verificados antes de distribuição pública."
+    "A origem e os termos dos insumos externos estão descritos no README."
   ],
   "arquivos": [
     {
@@ -127,12 +127,6 @@
       "bytes": 17418,
       "sha256": "2db8c4458f14c53eaca5e03699741f55128183c1d3393d09a66fd2e33608c31a",
       "linhas": 246
-    },
-    {
-      "arquivo": "sensibilidade_qproxy_10m.csv",
-      "bytes": 2617,
-      "sha256": "00573534cf1feb30c091a17064e5e356688b1a350115ec39edd45f6348b7f774",
-      "linhas": 54
     },
     {
       "arquivo": "validacao_espessura_por_poco.csv",

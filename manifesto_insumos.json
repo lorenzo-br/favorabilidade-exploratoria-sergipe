@@ -1,312 +1,7 @@
 {
   "algorithm": "sha256",
-  "description": "Entradas e referências congeladas; inclui dados, código histórico relevante e produtos de comparação.",
+  "description": "Entradas, base compilada e referências congeladas do artigo.",
   "files": [
-    {
-      "path": "study/drive_src/Fm_Coqueiro.xls",
-      "size": 52224,
-      "sha256": "da4c3b7879af835ad23f8584cafd23dd6a103c82733dacf2fb0f6c0f9a66b37b"
-    },
-    {
-      "path": "study/drive_src/Fm_Muribeca.xls",
-      "size": 64512,
-      "sha256": "e77aeb58c5cd2e96bca583942c797e34c1a9a2c164d8bfe68393f4aa8ae6406c"
-    },
-    {
-      "path": "study/drive_src/GQ_I.xlsx",
-      "size": 330186,
-      "sha256": "93df416fe9bd8e67ccd2197301915bcc9b25077eb1cf2e85f16f01de8eec184c"
-    },
-    {
-      "path": "study/drive_src/GQ_II.xlsx",
-      "size": 232866,
-      "sha256": "a81982e591b2d6eafbebaecbdbe9aa269791a8cff0ed4a9d166f27b31418d694"
-    },
-    {
-      "path": "study/drive_src/GQ_III.xlsx",
-      "size": 393341,
-      "sha256": "b32f59c35ef3aa9ca7353cc68c28c1305c4e33b9701479ea982422c55f66c9a1"
-    },
-    {
-      "path": "study/drive_src/GQ_IV.xlsx",
-      "size": 218870,
-      "sha256": "8c42c119f450d0225411b1af94341bb72a7464a620bf20f028a05700f4d27d16"
-    },
-    {
-      "path": "study/drive_src/audit_geo.py",
-      "size": 5301,
-      "sha256": "47d5e9384323ef952b9e031fa48a127be505485f0ea82846cd8e4f3766fd91e4"
-    },
-    {
-      "path": "study/drive_src/bloco_map_v3.xlsx",
-      "size": 972161,
-      "sha256": "44f3a8f1de939c200d68238842d1fb6656f93a151b5e438e22f2600a36fd8c38"
-    },
-    {
-      "path": "study/drive_src/gpr_charge.py",
-      "size": 3720,
-      "sha256": "06d8327912fede01bdc4741c3a50162d64165af606e9c0782cc1b36d82da8dfd"
-    },
-    {
-      "path": "study/drive_src/migration.py",
-      "size": 5429,
-      "sha256": "e4f7a5578da86282a38930fbaf74eee1bfb9eb309b03e3bdb23d231acda3de1c"
-    },
-    {
-      "path": "study/drive_src/stage1_charge.py",
-      "size": 12221,
-      "sha256": "d09f074726ecfc270347d6b74624e4d7c626bb26f732899a79682f037fc486b8"
-    },
-    {
-      "path": "study/drive_src/wells.py",
-      "size": 4681,
-      "sha256": "d76ac81be407a7e1e5a8ed66fae634f862bb5edee4503f575ae8bf51fb7f8ee6"
-    },
-    {
-      "path": "study/boundary/mascara_area.dbf",
-      "size": 342,
-      "sha256": "aaed69d61fc458c2bb028dd5e4171de0b262b505fb63da07a8f5369a17e5c2ff"
-    },
-    {
-      "path": "study/boundary/mascara_area.prj",
-      "size": 170,
-      "sha256": "1844129a33bf71ce61ab15ed3c1228f128ab2be77a31af3538bf7bc2a2b8e304"
-    },
-    {
-      "path": "study/boundary/mascara_area.shp",
-      "size": 1440,
-      "sha256": "30aea61a04422b907f53c73dc4a13264d4c6f5001eebfd88b52600c08260cc7f"
-    },
-    {
-      "path": "study/boundary/mascara_area.shx",
-      "size": 108,
-      "sha256": "0f957451c4fe1447dc1ccbc05ca76bb8e4827ba2a5f73498c98f3a1f1bf44659"
-    },
-    {
-      "path": "study/independent_figures/raw/HSEAL_ISOPACA.txt",
-      "size": 3534270,
-      "sha256": "e2e8ecc1c6511909994a89b077a660c83af34a592c43594ef59eec985c421954"
-    },
-    {
-      "path": "study/independent_figures/raw/emba_sismic/dblbnd.adf",
-      "size": 32,
-      "sha256": "3ac025867fc1ae4569d5d8c29534d7a10efe986be878a551c8c04ffd84038f66"
-    },
-    {
-      "path": "study/independent_figures/raw/emba_sismic/hdr.adf",
-      "size": 308,
-      "sha256": "abd21868007b3dae267c91e780fd330fe4f5b0a0fdba36d6ff0ce704d5df6534"
-    },
-    {
-      "path": "study/independent_figures/raw/emba_sismic/prj.adf",
-      "size": 132,
-      "sha256": "190dffe35dce897475b26e60fcc34fb7a6194a82f92c5f99c60c73cdd29d28ca"
-    },
-    {
-      "path": "study/independent_figures/raw/emba_sismic/sta.adf",
-      "size": 32,
-      "sha256": "59093c0ab632ebdd7d7cee57dcb5f61da437deb7dbbbfbd1859a518ea747812f"
-    },
-    {
-      "path": "study/independent_figures/raw/emba_sismic/w001001.adf",
-      "size": 11023140,
-      "sha256": "f7b42b68effb5da6f3a005d180d33580c95eb189113e6c56d86f4224c5b05944"
-    },
-    {
-      "path": "study/independent_figures/raw/emba_sismic/w001001x.adf",
-      "size": 10860,
-      "sha256": "c55bcfbc97a13fd9ee2c38b56a3593f5bd4cc9478d151bb883894317a0dfb254"
-    },
-    {
-      "path": "study/independent_figures/raw/falha_embasamento2.dbf",
-      "size": 82442,
-      "sha256": "d908c6aac167d5648c03d3f9a00ebbf50ac485bc6d4dcb9b0a5049c648405289"
-    },
-    {
-      "path": "study/independent_figures/raw/falha_embasamento2.shp",
-      "size": 135056,
-      "sha256": "85d72f217d8e50134217a32ec7fe32b4da84e852bd2befc094c67c102b492521"
-    },
-    {
-      "path": "study/independent_figures/raw/falha_embasamento2.shx",
-      "size": 4516,
-      "sha256": "7a8cabeddea9f71ab40e1676a10e3eac49d2aa7e51ed3d4a9cec570856baea35"
-    },
-    {
-      "path": "study/independent_figures/raw/fault_well_metrics.csv",
-      "size": 220779,
-      "sha256": "0b653ac4694fc0824ce4a6d9361cbf292ccc5d0bd7b4a98ac010b19c2822ba41"
-    },
-    {
-      "path": "study/independent_figures/raw/wells.csv",
-      "size": 11874581,
-      "sha256": "4d0c9a6669fb60f1c1c9a8f5ffe599c2dfea284a8b3f07bd69b56707445f06d1"
-    },
-    {
-      "path": "study/verify_oct27/new/confidence_mask.tif",
-      "size": 12345388,
-      "sha256": "412b931e1b6440756e68716752954219b7870ca63eaf93fafc4aea37c30358aa"
-    },
-    {
-      "path": "study/verify_oct27/new/favorability_map.tif",
-      "size": 12345388,
-      "sha256": "ffffa5c6d923ecb6380da96ee921a7bee5bdc99cdba8e9d7afd692836ae1fa10"
-    },
-    {
-      "path": "study/verify_oct27/new/pipeline_metrics.json",
-      "size": 54943,
-      "sha256": "bc747884fd616cc0a7193b000eeb68cc23373fb5017dfb0be87a08bc43ebcfb9"
-    },
-    {
-      "path": "reference/espessura_oof_por_poco.csv",
-      "size": 509,
-      "sha256": "690bb0592ed20082eeba238c2ea967ac2bf41c2d5acbbd2ae6dc9a977191e6cb"
-    },
-    {
-      "path": "reference/favorabilidade_independente.tif",
-      "size": 6168646,
-      "sha256": "2c4cb1b6d3f8fed9490643158429345d908fcecd2ab79953b5d4e03b0e53e70d"
-    },
-    {
-      "path": "reference/favorabilidade_independente_recorte_provisorio.tif",
-      "size": 6168664,
-      "sha256": "4de4b311f21255d03127f2ad424c9b684d2ffc1c8b45c5aebeb464b5c4ae0575"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig01_pocos_e_dominio.png",
-      "size": 884476,
-      "sha256": "408b2248ebd24b8e7de0e26e20241a13a2a1842e8f5a716e751f1d1b14195be5"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig02_fluxo_pipeline_independente.png",
-      "size": 353027,
-      "sha256": "b7b6108991e43339c66958e3513e8b7bf54e6335674b679c0be0094deabd2cdd"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig03_custos_dijkstra_reproducao.png",
-      "size": 964885,
-      "sha256": "e07fadaadb47aec36e5d19d07568a2cf2b04e61f901e2f0e3a64ebc034d1f4b0"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig04_acessibilidade_e_fontes_reproducao.png",
-      "size": 859592,
-      "sha256": "128c5dc9bddc7dc8c33c4b475e1c3a906981f9e3b043d2632415dcea498f5f9e"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig05_densidade_e_pesos.png",
-      "size": 565378,
-      "sha256": "05b33fdfeeb8bbc1c5323975fb3e32a4e913eaa833cd1e55aaf7c5cf1d0d2eed"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig06_blocos_e_folds_reconstruidos.png",
-      "size": 421260,
-      "sha256": "a95751561d8e6bba3d68c038b61c66e60ed0afa25d9e81ef2ad4cf9c62c2b1cd"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig07_roc_precision_recall_independente.png",
-      "size": 227907,
-      "sha256": "d6b38566169dc15f313ac85d5b3e89297262071a837c37b1944888ad923e1fca"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig08_ordenacao_acumulada_independente.png",
-      "size": 218941,
-      "sha256": "62dc80d12a3d86780ca40d81011df80a01b363ac91eb9865880468cc24da0b42"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig09_shapley_independente.png",
-      "size": 495953,
-      "sha256": "77beb7067c8ee44b8dda390acc687be18b3ddd14e7bd00df1d1804fa7fe73c38"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/fig10_escore_e_suporte_independentes.png",
-      "size": 1273319,
-      "sha256": "b127ffafbd0352c4b69d71a220b9da0e7f6dd70dc1d2d6b5d517a04959dc7e9f"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS1_gpr_formacoes_reproducao.png",
-      "size": 946070,
-      "sha256": "1081339f9d219967f78919204afa7f3d7ddcae743294ae5425b03b00066601b3"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS2_dependencias_shapley_independentes.png",
-      "size": 665591,
-      "sha256": "b342ea7bbab42cb71dd3920621fb95767ecad9f304a0eb34927ce273d686a06c"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS3_suporte_independente.png",
-      "size": 847132,
-      "sha256": "c0946373492e3abf926179a00af38983906f6b57e25cdfc0476bc5fbb0083c69"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS4_quadrantes_independentes.png",
-      "size": 720692,
-      "sha256": "116ddb8ef420b250f9b2ace9a16659413c3871bb0c4f6a681fda6089d83f2f65"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS5_validacao_espessura_rf.png",
-      "size": 298346,
-      "sha256": "da0ecb9847ae0518841b3a292005635e04de6f8fbe1b34f188e66203e2d01592"
-    },
-    {
-      "path": "reference/figuras_do_manuscrito/figS6_cobertura_imputacao_rf.png",
-      "size": 415576,
-      "sha256": "711378b38e56b5f18cb0b1abe3428ecb81afaea8e0898db942cdcf900cdbd042"
-    },
-    {
-      "path": "reference/imputacao_rf_metadados.json",
-      "size": 4978,
-      "sha256": "049e9269470ddb06a676d5769318a2d19dc16edeaa6811690b7fe4e0ca668f86"
-    },
-    {
-      "path": "reference/intervalos_medidos_treino_rf.csv",
-      "size": 692,
-      "sha256": "ca2e5e920a3c919cf082df5847d4580305ef691b1fbcfea1b5369495d463c49e"
-    },
-    {
-      "path": "reference/mapa_independente_metadados.json",
-      "size": 584,
-      "sha256": "3a14bcf13e86dfbc98d4b36b4755c0fdf663646ede35895ded03bdd4309b7ebe"
-    },
-    {
-      "path": "reference/predicoes_oof_experimento.csv",
-      "size": 17418,
-      "sha256": "2db8c4458f14c53eaca5e03699741f55128183c1d3393d09a66fd2e33608c31a"
-    },
-    {
-      "path": "reference/quadrantes_grade_independente.csv",
-      "size": 233,
-      "sha256": "6d79a0b85cf173b3ebc054c52f7f5272b4ad2d99e28cd90101320c8b13f9c768"
-    },
-    {
-      "path": "reference/recorte_utilizado.geojson",
-      "size": 3406,
-      "sha256": "ca84863e5f371b0dfc9b0628aa2ac59164c550286cb60e32ed6bac3251d0b225"
-    },
-    {
-      "path": "reference/shapley_metadados.json",
-      "size": 449,
-      "sha256": "ec407f9f1d1801ce05ebd5243b8316fdb3f6ab3b311e6a4411fe471efe9d5ab5"
-    },
-    {
-      "path": "reference/suporte_independente.tif",
-      "size": 6168646,
-      "sha256": "21c5436ff86d3200d901f39532b7d888b25477ffbf5898e45ad5ad07141b53b3"
-    },
-    {
-      "path": "reference/suporte_independente_recorte_provisorio.tif",
-      "size": 6168664,
-      "sha256": "ceb78bc500d8d278b1618860e49a103e3b7a88c64e8a19cfc84184025e02311c"
-    },
-    {
-      "path": "reference/validacao_experimental_metadados.json",
-      "size": 6357,
-      "sha256": "0c0bea5998985e72c704c9ff01bc77045eb9b46a63aba3b5e6213874b5b6fe32"
-    },
-    {
-      "path": "reference/verificacao_recorte.json",
-      "size": 664,
-      "sha256": "76703f026a704c8dd338064b1fc34438d10fa625ea05d67b3c3bf1aeb2ccdf12"
-    },
     {
       "path": "data/base_compilada/atributos_do_classificador.csv",
       "size": 24442,
@@ -399,8 +94,8 @@
     },
     {
       "path": "data/base_compilada/manifesto_base.json",
-      "size": 4835,
-      "sha256": "c223c842fefe9756a7fafdad4c765ba4e4f2b05ce98a9467546a6036d53e237f"
+      "size": 4605,
+      "sha256": "39e29e118318043018e2954fa466d8470065be28ac384f4d886f8aeeed461b90"
     },
     {
       "path": "data/base_compilada/pocos_classificados.csv",
@@ -413,14 +108,284 @@
       "sha256": "2db8c4458f14c53eaca5e03699741f55128183c1d3393d09a66fd2e33608c31a"
     },
     {
-      "path": "data/base_compilada/sensibilidade_qproxy_10m.csv",
-      "size": 2617,
-      "sha256": "00573534cf1feb30c091a17064e5e356688b1a350115ec39edd45f6348b7f774"
-    },
-    {
       "path": "data/base_compilada/validacao_espessura_por_poco.csv",
       "size": 509,
       "sha256": "690bb0592ed20082eeba238c2ea967ac2bf41c2d5acbbd2ae6dc9a977191e6cb"
+    },
+    {
+      "path": "reference/favorabilidade_independente.tif",
+      "size": 6168646,
+      "sha256": "2c4cb1b6d3f8fed9490643158429345d908fcecd2ab79953b5d4e03b0e53e70d"
+    },
+    {
+      "path": "reference/favorabilidade_independente_recorte_provisorio.tif",
+      "size": 6168664,
+      "sha256": "4de4b311f21255d03127f2ad424c9b684d2ffc1c8b45c5aebeb464b5c4ae0575"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig01_pocos_e_dominio.png",
+      "size": 187975,
+      "sha256": "863c3181fceda738ec8a3adeb9b0d04f0bc1388834a7b97a771c9a3d2463c4b2"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig02_fluxo_pipeline.png",
+      "size": 60459,
+      "sha256": "6002be3327d8a4dc51b73df44f7be2b38146de2aa0aac38a38c46c54a85cef03"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig03_regressor_espessura.png",
+      "size": 33749,
+      "sha256": "c45db2fd443a34219e3e0056a4eb9386a335a0f7d6014d6960549bf40f6bcc04"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig04_custos_dijkstra.png",
+      "size": 194793,
+      "sha256": "975b6bae8f4202186eed1b66b6eda6ded669c766eeed1416c5696d3d58ac6267"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig05_acessibilidade_e_fontes.png",
+      "size": 233303,
+      "sha256": "2003808dc053a86d68024a624d0c7387fa278091027f14838ada1a19b5ca12bd"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig06_densidade_e_pesos.png",
+      "size": 128151,
+      "sha256": "6c660edc05f5a0923eb9248eb15572d8f35f72a952c7ad55d477fd0629526c74"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig07_blocos_e_folds.png",
+      "size": 112144,
+      "sha256": "e70531edb14cdd001af7a184bb5928a7ec519403491dd830299e239584b7fef7"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig08_roc_precision_revocacao.png",
+      "size": 70945,
+      "sha256": "3ee2d91913af215a767f7bcfa3a96ca23a2791cfb03c23d0ab2f0bd88e6db0ce"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig09_shapley.png",
+      "size": 96754,
+      "sha256": "8eef7f1d74f1feab5fa2f747fde627a1d4c40a9694aeec06ca6af3ccc6fc9fc1"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/fig10_favorabilidade_e_suporte.png",
+      "size": 291159,
+      "sha256": "590d265f3892beb270ca7ce884a8821e0a1b7d1d20f95ba749afd8f23923d81e"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/figS1_gpr_formacoes_reproducao.png",
+      "size": 946070,
+      "sha256": "1081339f9d219967f78919204afa7f3d7ddcae743294ae5425b03b00066601b3"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/figS2_dependencias_shapley_independentes.png",
+      "size": 665591,
+      "sha256": "b342ea7bbab42cb71dd3920621fb95767ecad9f304a0eb34927ce273d686a06c"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/figS3_suporte_independente.png",
+      "size": 847132,
+      "sha256": "c0946373492e3abf926179a00af38983906f6b57e25cdfc0476bc5fbb0083c69"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/figS4_quadrantes_independentes.png",
+      "size": 720692,
+      "sha256": "116ddb8ef420b250f9b2ace9a16659413c3871bb0c4f6a681fda6089d83f2f65"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/figS5_validacao_espessura_rf.png",
+      "size": 298346,
+      "sha256": "da0ecb9847ae0518841b3a292005635e04de6f8fbe1b34f188e66203e2d01592"
+    },
+    {
+      "path": "reference/figuras_do_manuscrito/figS6_cobertura_imputacao_rf.png",
+      "size": 415576,
+      "sha256": "711378b38e56b5f18cb0b1abe3428ecb81afaea8e0898db942cdcf900cdbd042"
+    },
+    {
+      "path": "reference/imputacao_rf_metadados.json",
+      "size": 4934,
+      "sha256": "8c96db6330fe73ed2549db8dfc844aac979ab0289b0052dd4811d26621561a3d"
+    },
+    {
+      "path": "reference/mapa_independente_metadados.json",
+      "size": 377,
+      "sha256": "0e76871290bd733c1e25dc3f4b82250c4a72c713881c64e37a6cdb0da2871780"
+    },
+    {
+      "path": "reference/quadrantes_grade_independente.csv",
+      "size": 233,
+      "sha256": "6d79a0b85cf173b3ebc054c52f7f5272b4ad2d99e28cd90101320c8b13f9c768"
+    },
+    {
+      "path": "reference/recorte_utilizado.geojson",
+      "size": 3406,
+      "sha256": "ca84863e5f371b0dfc9b0628aa2ac59164c550286cb60e32ed6bac3251d0b225"
+    },
+    {
+      "path": "reference/shapley_metadados.json",
+      "size": 449,
+      "sha256": "ec407f9f1d1801ce05ebd5243b8316fdb3f6ab3b311e6a4411fe471efe9d5ab5"
+    },
+    {
+      "path": "reference/suporte_independente.tif",
+      "size": 6168646,
+      "sha256": "21c5436ff86d3200d901f39532b7d888b25477ffbf5898e45ad5ad07141b53b3"
+    },
+    {
+      "path": "reference/suporte_independente_recorte_provisorio.tif",
+      "size": 6168664,
+      "sha256": "ceb78bc500d8d278b1618860e49a103e3b7a88c64e8a19cfc84184025e02311c"
+    },
+    {
+      "path": "reference/validacao_experimental_metadados.json",
+      "size": 6127,
+      "sha256": "276631defee233fe0bd24f38758fdbf2692b26211d755ce4af780101bd244d75"
+    },
+    {
+      "path": "reference/verificacao_recorte.json",
+      "size": 664,
+      "sha256": "76703f026a704c8dd338064b1fc34438d10fa625ea05d67b3c3bf1aeb2ccdf12"
+    },
+    {
+      "path": "study/boundary/mascara_area.dbf",
+      "size": 342,
+      "sha256": "aaed69d61fc458c2bb028dd5e4171de0b262b505fb63da07a8f5369a17e5c2ff"
+    },
+    {
+      "path": "study/boundary/mascara_area.prj",
+      "size": 170,
+      "sha256": "1844129a33bf71ce61ab15ed3c1228f128ab2be77a31af3538bf7bc2a2b8e304"
+    },
+    {
+      "path": "study/boundary/mascara_area.shp",
+      "size": 1440,
+      "sha256": "30aea61a04422b907f53c73dc4a13264d4c6f5001eebfd88b52600c08260cc7f"
+    },
+    {
+      "path": "study/boundary/mascara_area.shx",
+      "size": 108,
+      "sha256": "0f957451c4fe1447dc1ccbc05ca76bb8e4827ba2a5f73498c98f3a1f1bf44659"
+    },
+    {
+      "path": "study/drive_src/audit_geo.py",
+      "size": 5301,
+      "sha256": "47d5e9384323ef952b9e031fa48a127be505485f0ea82846cd8e4f3766fd91e4"
+    },
+    {
+      "path": "study/drive_src/bloco_map_v3.xlsx",
+      "size": 972161,
+      "sha256": "44f3a8f1de939c200d68238842d1fb6656f93a151b5e438e22f2600a36fd8c38"
+    },
+    {
+      "path": "study/drive_src/Fm_Coqueiro.xls",
+      "size": 52224,
+      "sha256": "da4c3b7879af835ad23f8584cafd23dd6a103c82733dacf2fb0f6c0f9a66b37b"
+    },
+    {
+      "path": "study/drive_src/Fm_Muribeca.xls",
+      "size": 64512,
+      "sha256": "e77aeb58c5cd2e96bca583942c797e34c1a9a2c164d8bfe68393f4aa8ae6406c"
+    },
+    {
+      "path": "study/drive_src/gpr_charge.py",
+      "size": 3720,
+      "sha256": "06d8327912fede01bdc4741c3a50162d64165af606e9c0782cc1b36d82da8dfd"
+    },
+    {
+      "path": "study/drive_src/GQ_I.xlsx",
+      "size": 330186,
+      "sha256": "93df416fe9bd8e67ccd2197301915bcc9b25077eb1cf2e85f16f01de8eec184c"
+    },
+    {
+      "path": "study/drive_src/GQ_II.xlsx",
+      "size": 232866,
+      "sha256": "a81982e591b2d6eafbebaecbdbe9aa269791a8cff0ed4a9d166f27b31418d694"
+    },
+    {
+      "path": "study/drive_src/GQ_III.xlsx",
+      "size": 393341,
+      "sha256": "b32f59c35ef3aa9ca7353cc68c28c1305c4e33b9701479ea982422c55f66c9a1"
+    },
+    {
+      "path": "study/drive_src/GQ_IV.xlsx",
+      "size": 218870,
+      "sha256": "8c42c119f450d0225411b1af94341bb72a7464a620bf20f028a05700f4d27d16"
+    },
+    {
+      "path": "study/drive_src/migration.py",
+      "size": 5429,
+      "sha256": "e4f7a5578da86282a38930fbaf74eee1bfb9eb309b03e3bdb23d231acda3de1c"
+    },
+    {
+      "path": "study/drive_src/stage1_charge.py",
+      "size": 12221,
+      "sha256": "d09f074726ecfc270347d6b74624e4d7c626bb26f732899a79682f037fc486b8"
+    },
+    {
+      "path": "study/drive_src/wells.py",
+      "size": 4681,
+      "sha256": "d76ac81be407a7e1e5a8ed66fae634f862bb5edee4503f575ae8bf51fb7f8ee6"
+    },
+    {
+      "path": "study/independent_figures/raw/emba_sismic/dblbnd.adf",
+      "size": 32,
+      "sha256": "3ac025867fc1ae4569d5d8c29534d7a10efe986be878a551c8c04ffd84038f66"
+    },
+    {
+      "path": "study/independent_figures/raw/emba_sismic/hdr.adf",
+      "size": 308,
+      "sha256": "abd21868007b3dae267c91e780fd330fe4f5b0a0fdba36d6ff0ce704d5df6534"
+    },
+    {
+      "path": "study/independent_figures/raw/emba_sismic/prj.adf",
+      "size": 132,
+      "sha256": "190dffe35dce897475b26e60fcc34fb7a6194a82f92c5f99c60c73cdd29d28ca"
+    },
+    {
+      "path": "study/independent_figures/raw/emba_sismic/sta.adf",
+      "size": 32,
+      "sha256": "59093c0ab632ebdd7d7cee57dcb5f61da437deb7dbbbfbd1859a518ea747812f"
+    },
+    {
+      "path": "study/independent_figures/raw/emba_sismic/w001001.adf",
+      "size": 11023140,
+      "sha256": "f7b42b68effb5da6f3a005d180d33580c95eb189113e6c56d86f4224c5b05944"
+    },
+    {
+      "path": "study/independent_figures/raw/emba_sismic/w001001x.adf",
+      "size": 10860,
+      "sha256": "c55bcfbc97a13fd9ee2c38b56a3593f5bd4cc9478d151bb883894317a0dfb254"
+    },
+    {
+      "path": "study/independent_figures/raw/falha_embasamento2.dbf",
+      "size": 82442,
+      "sha256": "d908c6aac167d5648c03d3f9a00ebbf50ac485bc6d4dcb9b0a5049c648405289"
+    },
+    {
+      "path": "study/independent_figures/raw/falha_embasamento2.shp",
+      "size": 135056,
+      "sha256": "85d72f217d8e50134217a32ec7fe32b4da84e852bd2befc094c67c102b492521"
+    },
+    {
+      "path": "study/independent_figures/raw/falha_embasamento2.shx",
+      "size": 4516,
+      "sha256": "7a8cabeddea9f71ab40e1676a10e3eac49d2aa7e51ed3d4a9cec570856baea35"
+    },
+    {
+      "path": "study/independent_figures/raw/fault_well_metrics.csv",
+      "size": 220779,
+      "sha256": "0b653ac4694fc0824ce4a6d9361cbf292ccc5d0bd7b4a98ac010b19c2822ba41"
+    },
+    {
+      "path": "study/independent_figures/raw/HSEAL_ISOPACA.txt",
+      "size": 3534270,
+      "sha256": "e2e8ecc1c6511909994a89b077a660c83af34a592c43594ef59eec985c421954"
+    },
+    {
+      "path": "study/independent_figures/raw/wells.csv",
+      "size": 11874581,
+      "sha256": "4d0c9a6669fb60f1c1c9a8f5ffe599c2dfea284a8b3f07bd69b56707445f06d1"
     }
   ]
 }

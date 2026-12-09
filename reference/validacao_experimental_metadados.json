@@ -96,13 +96,6 @@
       "weight_scale": 63368.517267046045
     }
   ],
-  "full_data_crosscheck_historical_raster_at_wells": {
-    "n": 246,
-    "mae": 0.030500768956968287,
-    "median_abs_difference": 0.015741343360865773,
-    "pearson_correlation": 0.9589638890150344,
-    "exact_fraction": 0.0
-  },
   "fold_imputers": [
     {
       "fold": 0,

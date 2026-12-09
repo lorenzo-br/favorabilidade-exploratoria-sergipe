@@ -1,31 +1,33 @@
 cff-version: 1.2.0
-message: "Ao utilizar este material, cite o repositório e o artigo associado."
-type: software
-title: "Favorabilidade exploratória na Bacia de Sergipe: material computacional"
+message: "Ao utilizar este conjunto, cite a versão dos dados e o artigo associado."
+type: dataset
+title: "Favorabilidade exploratória na Bacia de Sergipe: dados e código do artigo"
+abstract: "Conjunto de dados e código do estudo de favorabilidade exploratória terrestre na Bacia de Sergipe, Brasil. Inclui 246 poços, 9.101 registros geoquímicos, controles de interpolação, predições por blocos espaciais e mapas de favorabilidade e suporte."
 authors:
   - family-names: Ansolin
     given-names: Lorenzo Leopoldino
-  - family-names: Grtezak
+  - family-names: Gretzkie
     given-names: Kenny Douglas
   - family-names: Goytia Mejia
     given-names: Rodrigo Ivan
-version: 0.1.1
-license: MIT
+  - family-names: Fauth
+    given-names: Gerson
 url: "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
 repository-code: "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
 keywords:
   - Sergipe
-  - prospectivity mapping
-  - geochemistry
-  - spatial cross-validation
+  - mapeamento de favorabilidade
+  - geoquímica
+  - validação espacial
 preferred-citation:
   type: unpublished
   title: "Um Arcabouço Computacional em Dois Estágios para Mapeamento de Favorabilidade Exploratória com Dados Públicos Geoquímicos e Geofísicos: Aplicação na Bacia de Sergipe"
   authors:
     - family-names: Ansolin
       given-names: Lorenzo Leopoldino
-    - family-names: Grtezak
+    - family-names: Gretzkie
       given-names: Kenny Douglas
     - family-names: Goytia Mejia
       given-names: Rodrigo Ivan
-  url: "https://docs.google.com/document/d/1qm6jm8MaA75rMDPVSypS7P4Tj359lPxhiBCj-FUu2ik/edit"
+    - family-names: Fauth
+      given-names: Gerson

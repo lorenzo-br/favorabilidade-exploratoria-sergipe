@@ -13,7 +13,7 @@ from scipy.spatial import cKDTree
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score, average_precision_score
 from geodesia import utm24s
-from read_raster import read_geotiff
+from pesos_espaciais import pesos_espaciais
 from recompute_dijkstra import impl, source_selection
 ROOT=Path(__file__).resolve().parents[1];BASE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'drive_src'))
@@ -26,8 +26,6 @@ w['cellx']=np.floor(w.x_utm/1000).astype(int);w['celly']=np.floor(w.y_utm/1000).
 w=w.sort_values(['cellx','celly']).reset_index(drop=True)
 w['bx']=np.floor(w.x_utm/15000).astype(int);w['by']=np.floor(w.y_utm/15000).astype(int);w['fold']=(w.bx+w.by)%5
 assert len(w)==246 and int((w.Target==1).sum())==39
-labels_hist=json.loads((ROOT/'verify_oct27/new/pipeline_metrics.json').read_text())['benchmarks']['Proposed_RF']['y_true']
-assert np.array_equal(pd.concat([w[w.fold==i] for i in range(5)]).Target.to_numpy(),np.asarray(labels_hist))
 px=np.clip(((w.x_utm.to_numpy()-672500)/250).astype(int),0,1095)
 py=np.clip(((9031250-w.y_utm.to_numpy())/250).astype(int),0,1406)
 flat_index=py*1096+px
@@ -35,16 +33,11 @@ pxc=672500+(px+.5)*250;pyc=9031250-(py+.5)*250
 layers=np.load(BASE/'derived/camadas_estruturais_independentes.npz')
 base=layers['basement'][py,px];iso_values=layers['isopach'][py,px]
 if not np.isfinite(base).all():raise ValueError('Basement sampling incomplete')
-dj=np.load(BASE/'derived/dijkstra_independente.npz');fault=dj['fault'];cost=dj['cost'];full_access=dj['access']
+dj=np.load(BASE/'derived/dijkstra_independente.npz');fault=dj['fault'];cost=dj['cost']
 dist=distance_transform_edt(~fault)*250.
 density=gaussian_filter(fault.astype(float),sigma=8.)
 static=np.column_stack((dist[py,px],density[py,px],iso_values,base))
 assert np.isfinite(static).all()
-def weights(coords):
-    z=coords[:,None,:]-coords[None,:,:]
-    d=np.mean(np.exp(-.5*np.sum(z*z,axis=-1)/(8000**2))/(2*np.pi*8000**2),axis=1)
-    p=1/(d+.05*d.max());return p*(len(coords)/p.sum())
-
 print('Building shared cost graph',flush=True)
 adj=impl.build_cost_adjacency_matrix(cost,res_m=250.)
 gx=672500+(np.arange(1096)+.5)*250;gy=9031250-(np.arange(1407)+.5)*250
@@ -68,7 +61,7 @@ for fold in range(5):
         feature+=charge[r,c]*scale*np.exp(-ds[flat_index]/15000.)
         if i%5==0:print('fold',fold,'dijkstra',i+1,'/',len(picked),flush=True)
     X=np.column_stack((feature,static));clf=RandomForestClassifier(n_estimators=150,max_depth=6,random_state=42)
-    clf.fit(X[tr],w.Target.to_numpy()[tr],sample_weight=weights(w.loc[tr,['x_utm','y_utm']].to_numpy()))
+    clf.fit(X[tr],w.Target.to_numpy()[tr],sample_weight=pesos_espaciais(w.loc[tr,['x_utm','y_utm']].to_numpy()))
     pred[te]=clf.predict_proba(X[te])[:,1]
     rec={'fold':fold,'n_train':int(tr.sum()),'n_test':int(te.sum()),'positive_test':int(w.loc[te,'Target'].sum()),
          'controls':{form:int(len(pd.read_csv(BASE/'derived'/f'fold_{fold}_{form}_controles.csv'))) for form in ['coqueiro','muribeca']},
@@ -79,17 +72,8 @@ if not np.isfinite(pred).all():raise ValueError('OOF predictions incomplete')
 w['escore_oof_experimento_independente']=pred
 w[['well_id','x_utm','y_utm','Target','fold','escore_oof_experimento_independente']].to_csv(BASE/'dados_derivados/predicoes_oof_experimento.csv',index=False)
 y=w.Target.to_numpy();auc=roc_auc_score(y,pred);ap=average_precision_score(y,pred)
-# Feasibility cross-check: compare a full-data model at wells with the stored
-# historical raster. This detects differences, but matching is not assumed.
-Xall=np.column_stack((full_access[py,px],static));rf=RandomForestClassifier(n_estimators=150,max_depth=6,random_state=42)
-rf.fit(Xall,y,sample_weight=weights(w[['x_utm','y_utm']].to_numpy()))
-full_at_wells=rf.predict_proba(Xall)[:,1];historic,bounds=read_geotiff(ROOT/'verify_oct27/new/favorability_map.tif');old=historic[py,px]
-comparison={'n':len(w),'mae':float(np.mean(np.abs(full_at_wells-old))),
-    'median_abs_difference':float(np.median(np.abs(full_at_wells-old))),
-    'pearson_correlation':float(np.corrcoef(full_at_wells,old)[0,1]),
-    'exact_fraction':float(np.mean(np.isclose(full_at_wells,old,atol=1e-12,rtol=0)))}
 metadata={'roc_auc':float(auc),'average_precision':float(ap),'prevalence':float(y.mean()),
-          'n_wells':len(w),'positive':int(y.sum()),'folds':trace,'full_data_crosscheck_historical_raster_at_wells':comparison,
+          'n_wells':len(w),'positive':int(y.sum()),'folds':trace,
           'fold_imputers':json.loads((BASE/'dados_derivados/imputacao_rf_metadados.json').read_text())['fold_imputers'],
           'limitations':['Fault raster independently rasterized by pixel-centre rule, not verified pixel-wise against GDAL.',
                          'Basement independently reprojected from the AIG source; sampling differs from the A1 GDAL audit.',

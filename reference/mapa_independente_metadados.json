@@ -4,12 +4,6 @@
   "score_max": 0.8643914461135864,
   "score_mean": 0.3747123181819916,
   "support_max": 0.7628635764122009,
-  "score_difference_historical_grid": {
-    "mean_abs": 0.08702517690813752,
-    "median_abs": 0.08632704241662964,
-    "pearson_correlation": 0.7513915957163925,
-    "mae_at_wells": 0.03050076896300487
-  },
   "n_geochemical_control_wells": 49,
   "rf_n_estimators": 150,
   "rf_max_depth": 6,

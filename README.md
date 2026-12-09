@@ -1,146 +1,127 @@
 # Favorabilidade exploratória na Bacia de Sergipe
 
-Material computacional associado ao artigo [Um Arcabouço Computacional em Dois
-Estágios para Mapeamento de Favorabilidade Exploratória com Dados Públicos
-Geoquímicos e Geofísicos: Aplicação na Bacia de Sergipe](https://docs.google.com/document/d/1qm6jm8MaA75rMDPVSypS7P4Tj359lPxhiBCj-FUu2ik/edit).
-Lorenzo Leopoldino Ansolin, Kenny Douglas Grtezak e Rodrigo Ivan Goytia Mejia.
+Dados e código do artigo **Um Arcabouço Computacional em Dois Estágios para
+Mapeamento de Favorabilidade Exploratória com Dados Públicos Geoquímicos e
+Geofísicos: Aplicação na Bacia de Sergipe**, de Lorenzo Leopoldino Ansolin,
+Kenny Douglas Gretzkie, Rodrigo Ivan Goytia Mejia e Gerson Fauth.
 
-O fluxo integra dados geoquímicos, estruturais e geofísicos; estima a
-espessura dos intervalos amostrados por Random Forest, interpola indicadores
-por processos gaussianos, calcula acessibilidade por Dijkstra e ajusta um
-classificador Random Forest. A avaliação usa cinco grupos de blocos espaciais.
+O estudo integra dados geoquímicos, estruturais e geofísicos. O fluxo estima
+espessuras amostradas por Random Forest, interpola indicadores por processos
+gaussianos, calcula a acessibilidade por Dijkstra e ajusta um classificador
+Random Forest avaliado em cinco grupos de blocos espaciais.
 
-## Conteúdo
+## Dados e figuras
 
 | Caminho | Conteúdo |
 |---|---|
-| [`reproduzir.py`](reproduzir.py) | Executa o processamento, as figuras e as verificações. |
-| [`requirements.txt`](requirements.txt) | Versões das dependências Python. |
-| [`study/`](study/) | Código do estudo, dados de entrada e camadas de referência históricas necessárias ao fluxo. |
-| [`data/base_compilada/`](data/base_compilada/) | Tabelas de dados e resultados congelados, com manifesto e contagens. |
-| [`reference/`](reference/) | Predições, mapas, metadados e figuras de referência para comparação. |
-| [`manifesto_insumos.json`](manifesto_insumos.json) | Tamanhos e hashes SHA-256 dos insumos e referências utilizados na verificação. |
-| [`tests/`](tests/) | Testes de regras geoquímicas, distâncias no grafo e seleção de fontes. |
+| [`data/base_compilada/`](data/base_compilada/) | 21 tabelas CSV do estudo, com contagens e hashes SHA-256. |
+| [`data/README.md`](data/README.md) | Dicionário de campos, unidades, chaves e origem dos insumos. |
+| [`metadados.jsonld`](metadados.jsonld) | Catálogo DCAT em JSON-LD com autoria, cobertura, fontes, regras de acesso e links para os dados. |
+| [`csvw-metadata.json`](data/base_compilada/csvw-metadata.json) | Esquema CSVW das tabelas compiladas e da tabela de quadrantes, com tipos, chaves, nulos e unidades. |
+| [`reference/`](reference/) | GeoTIFFs de favorabilidade e suporte, recorte, quadrantes e metadados. Os GeoTIFFs com sufixo `_recorte_provisorio` correspondem ao domínio de apresentação. |
+| [`reference/figuras_do_manuscrito/`](reference/figuras_do_manuscrito/) | Figuras 1 a 10 extraídas do PDF do artigo e figuras S1 a S6 da versão suplementar. |
+| [`study/`](study/) | Código e insumos usados para reconstruir a base e recalcular os modelos. |
+| [`manifesto_insumos.json`](manifesto_insumos.json) | Tamanho e SHA-256 dos insumos e dos dados e figuras de referência. |
 
-Em `data/base_compilada/`, `pocos_classificados.csv` contém a população de
-poços; `intervalos_geoquimicos.csv`, os registros e indicadores de
-imputação; `predicoes_oof.csv`, os escores fora do treinamento; e
-`atributos_do_classificador.csv` e `contribuicoes_shapley.csv`, os atributos
-e explicações do modelo ajustado à base completa. Topo e base são profundidades
-em metros; as coordenadas estão em SIRGAS 2000 / UTM 24S. O manifesto da pasta
-lista os arquivos, suas contagens e seus hashes. As planilhas originais estão
-em `study/drive_src/`, e os dados espaciais em
-`study/independent_figures/raw/` e `study/boundary/`.
+Os dados e figuras correspondem ao PDF `Artigo_Sergipe_ABNT_Revisado (1).pdf`
+(SHA-256 `5658906536d1f9a5ee8db032eb3dbc09e1de2a3f67e9ab7b907c8ab1381daa41`).
+As figuras suplementares foram conferidas com o documento *Material suplementar*
+da revisão `92e0a87`. As Figuras 2 e 3 são diagramas do manuscrito.
 
-## Instalação e reprodução
+## Conferir os números do artigo
 
-Clone o repositório e entre na pasta:
+Clone o repositório e prepare um ambiente com Python 3.12. Em Linux ou macOS:
 
 ```bash
 git clone https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe.git
 cd favorabilidade-exploratoria-sergipe
-```
-
-Use Python 3.12 e crie um ambiente virtual. Em Linux ou macOS:
-
-```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python verificar_reproducao.py
-python auditar_base.py
-python -m unittest discover -s tests -v
-python reproduzir.py
+python conferir_artigo.py
 ```
 
-No Windows PowerShell:
+No Windows PowerShell, dentro do clone:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe verificar_reproducao.py
-.\.venv\Scripts\python.exe auditar_base.py
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe reproduzir.py
+.\.venv\Scripts\python.exe conferir_artigo.py
 ```
 
-O processamento usa uma grade de 1.542.072 células e pode exigir vários GB
-de memória. Uma nova execução sobrescreve os produtos gerados em `outputs/`
-e nas pastas `derived/`, `dados_derivados/` e `figuras/` de
-`study/independent_figures/`.
+O comando verifica os hashes e recalcula os indicadores a partir dos CSVs e
+GeoTIFFs congelados. Ele confere os 246 poços e os cinco grupos espaciais,
+os 9.101 registros geoquímicos, as contagens e o erro da imputação de espessura,
+as distâncias das fontes de Dijkstra, as contribuições de Shapley e o percentual
+de células por grupo de escore e suporte. Os escores de teste reunidos resultam
+em ROC-AUC **0,6026** e precisão média **0,2777**.
 
-O executador verifica os insumos, reconstrói as camadas e validações, gera
-figuras e tabelas e compara os produtos com `reference/`.
+`python verificar_reproducao.py` verifica tamanhos e hashes.
+`python auditar_base.py` reconstrói a seleção de poços a partir do cadastro.
+`python -m unittest discover -s tests -v` executa os testes numéricos do fluxo.
 
-| Produto gerado | Local |
+## Recalcular a partir dos insumos
+
+No ambiente acima, execute `python reproduzir.py` para reconstruir a base a
+partir dos insumos. Em seguida, `python conferir_artigo.py --recalculado`
+confere os indicadores do artigo nas saídas geradas. A grade de 1.542.072
+células pode exigir vários GB de memória. O fluxo gera 14 figuras
+quantitativas em PNG, PDF e SVG. A apresentação gráfica pode variar em
+relação às imagens do manuscrito.
+
+| Produto | Saída |
 |---|---|
-| Tabelas compiladas e manifesto | `outputs/base_compilada/` |
-| Mapas GeoTIFF, predições e metadados | `study/independent_figures/dados_derivados/` |
-| Figuras em PNG, PDF e SVG | `study/independent_figures/figuras/` |
-| Figuras 9 e 10 revisadas | `outputs/figuras_revisadas/` |
-| Ambiente da execução | `outputs/ambiente.json` |
-| Comparação numérica, gravada após aprovação | `outputs/comparacao_referencia.json` |
+| Tabelas compiladas | `outputs/base_compilada/` |
+| Camadas, predições, GeoTIFFs e metadados | `study/independent_figures/derived/` e `study/independent_figures/dados_derivados/` |
+| Figuras 1, 4 a 10 e S1 a S6 | `study/independent_figures/figuras/` |
+| Ambiente e comparação numérica | `outputs/ambiente.json` e `outputs/comparacao_referencia.json` |
 
-Para gerar somente as figuras revisadas a partir de resultados existentes ou
-congelados, use `python gerar_figuras_revisadas.py`. O executador completo só
-chega a essa etapa se a comparação numérica anterior passar.
+**Verificação do recálculo.** Em cópias limpas no Windows e no Ubuntu,
+com as dependências fixadas, os 246 escores de teste e todas as células do
+mapa de favorabilidade coincidiram com a referência. A diferença máxima no
+índice de suporte foi de 1,46 × 10⁻¹¹. As execuções recuperaram ROC-AUC de
+0,6025641026, precisão média de 0,2777124975 e 173.654 células com escore
+alto e suporte baixo no recorte (46,78%). A comparação retorna erro quando
+uma diferença excede a tolerância.
 
-O alvo é o cenário independente documentado no artigo, não uma reprodução
-exata da pilha geoespacial original baseada em GDAL. Em uma execução anterior
-com as versões fixadas no Windows, a comparação final não passou: ROC-AUC e
-precisão média foram 0,60337 e 0,26807, respectivamente, contra 0,60256 e
-0,27771 na referência. A causa da diferença entre ambientes ainda não foi
-estabelecida; o verificador mantém as tolerâncias originais.
+A ponderação por densidade usa a [exponencial escalar de referência](study/independent_figures/pesos_espaciais.py),
+que reproduz o arredondamento da SVML usada pelo NumPy 2.3.5 com AVX-512.
+Diferenças nos últimos bits dos pesos podiam mudar as divisões das árvores.
+O módulo mantém o cálculo de referência em processadores com diferentes
+conjuntos de instruções.
 
-## Figuras do artigo
+## Interpretação e termos de uso
 
-Os arquivos de referência conservam a numeração original. A tabela relaciona
-os assuntos das figuras do artigo aos arquivos disponíveis; a identidade
-visual com as imagens incorporadas ao artigo não foi verificada.
+O escore mede favorabilidade relativa. O índice de suporte combina a
+distribuição dos controles com as variâncias preditivas dos GPRs.
+O recorte é operacional e abrange 245 dos 246 poços. Os caminhos e as fontes
+de Dijkstra representam hipóteses do modelo. A imputação usa nove intervalos
+medidos em quatro poços. Registros de uma mesma planilha ou de planilhas
+diferentes podem representar amostras repetidas.
 
-| Figura no artigo | Assunto | Referência disponível |
-|---|---|---|
-| 1 | Poços e falhas | [Poços e domínio](reference/figuras_do_manuscrito/fig01_pocos_e_dominio.png) |
-| 2 | Fluxo de processamento | [Fluxo](reference/figuras_do_manuscrito/fig02_fluxo_pipeline_independente.png) |
-| 3 | Estimativa de espessura | [Avaliação do regressor](reference/figuras_do_manuscrito/figS5_validacao_espessura_rf.png), material relacionado; correspondência a confirmar |
-| 4 | Custos relativos e acumulados | [Dijkstra](reference/figuras_do_manuscrito/fig03_custos_dijkstra_reproducao.png) |
-| 5 | Acessibilidade e fontes | [Acessibilidade](reference/figuras_do_manuscrito/fig04_acessibilidade_e_fontes_reproducao.png) |
-| 6 | Densidade e pesos | [Densidade dos poços](reference/figuras_do_manuscrito/fig05_densidade_e_pesos.png) |
-| 7 | Blocos espaciais | [Blocos e grupos](reference/figuras_do_manuscrito/fig06_blocos_e_folds_reconstruidos.png) |
-| 8 | ROC e precisão–revocação | [Curvas de desempenho](reference/figuras_do_manuscrito/fig07_roc_precision_recall_independente.png) |
-| 9 | Contribuições dos atributos | [Shapley](reference/figuras_do_manuscrito/fig09_shapley_independente.png); apresentação revisada gerada em `outputs/figuras_revisadas/` |
-| 10 | Favorabilidade e suporte | [Mapas de referência](reference/figuras_do_manuscrito/fig10_escore_e_suporte_independentes.png); apresentações revisadas geradas em `outputs/figuras_revisadas/` |
+## Princípios FAIR
 
-## Interpretação dos resultados
+| Princípio | Aplicação ao conjunto de dados |
+|---|---|
+| Encontráveis | O catálogo DCAT, em português e inglês, registra o título, a autoria, as palavras-chave, a cobertura espacial e a relação com o artigo. O `CITATION.cff` reúne os metadados de citação. |
+| Acessíveis | Enquanto o repositório estiver privado, o acesso por HTTPS exige uma conta autorizada. O depósito da versão citável deve explicitar como acessar cada arquivo e manter os metadados disponíveis quando houver restrições aos dados. |
+| Interoperáveis | CSVW descreve os campos e relacionamentos dos CSVs. As camadas são disponibilizadas em GeoTIFF com EPSG:31984 e o recorte em GeoJSON com longitude e latitude. |
+| Reutilizáveis | O dicionário registra fontes, unidades, transformações e condições de reúso. Os manifestos e o fluxo de reprodução permitem conferir a versão dos insumos e reconstruir os resultados. |
 
-A amostra contém 246 poços, dos quais 39 descobertas e 207 secos sem
-indícios. Foram atribuídos 2.442 registros geoquímicos às duas formações;
-2.411 tiveram a base estimada. O regressor de espessura foi ajustado com
-nove intervalos de quatro poços. Registros de planilhas podem incluir
-repetições e não devem ser tratados automaticamente como amostras independentes.
+A cada versão, atualize o catálogo e o esquema junto dos dados. A suíte de
+testes confere se os metadados acompanham os arquivos, campos e chaves.
 
-Os escores são medidas relativas de favorabilidade, não probabilidades
-calibradas de descoberta. A validação espacial não usa faixa de exclusão
-entre blocos. O recorte cartográfico é operacional e não foi confirmado como
-limite oficial da bacia; 245 dos 246 poços estão dentro dele. As fontes e os
-caminhos calculados por Dijkstra representam hipóteses do modelo, não rotas
-de migração comprovadas. A reprodução do cenário não valida, por si só, as
-hipóteses geológicas ou a acurácia da imputação.
-
-As fontes informadas no artigo incluem o [Acervo de Dados da ANP](https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-tecnicos/acervo-de-dados)
-e o [ANP Terrestre/REATE](https://reate.cprm.gov.br/anp/TERRESTRE).
-
-## Termos de uso
-
-O código e a documentação de autoria dos responsáveis pelo projeto são
-disponibilizados sob a [licença MIT](LICENSE). Essa licença não se aplica aos
-dados, planilhas, mapas, figuras e demais materiais de terceiros, que mantêm
-os termos de suas fontes. A disponibilidade pública desses materiais não
-estabelece, por si só, permissão de redistribuição.
+Antes do depósito, confirme a licença dos dados derivados e os termos de
+redistribuição dos insumos. Cite o DOI da versão depositada e registre-o
+nos metadados de citação e no catálogo após sua emissão. O depósito em
+um repositório com preservação dos metadados, como o Zenodo, permite manter
+essa referência estável.
+[Princípios FAIR](https://www.gofair.foundation/fair-principles)
+· [DOI no Zenodo](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/)
 
 ## Citação
 
-Os metadados de citação estão em [`CITATION.cff`](CITATION.cff). A versão
-`v0.1.1` identifica este conjunto de código e dados; ela não certifica a
-reprodução numérica descrita acima. Os dados de publicação do artigo e um DOI
-para o repositório ainda não estão definidos.
+Os nomes e o título do artigo constam em [`CITATION.cff`](CITATION.cff).
+Na referência do conjunto de dados, use o DOI da versão depositada junto
+à referência do artigo. Antes do depósito, uma referência provisória pode
+usar o URL de uma revisão Git acessível aos leitores.

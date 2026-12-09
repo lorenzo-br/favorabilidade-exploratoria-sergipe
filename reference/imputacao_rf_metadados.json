@@ -24,7 +24,6 @@
   "eligible_rows_ro_primary": 1,
   "observed_min_m": 3.0,
   "observed_max_m": 21.0,
-  "initial_eligible_missing_baseline": 2414,
   "all_imputed_rows": 8725,
   "imputed_eligible_rows": 2411,
   "eligible_rows": 2442,

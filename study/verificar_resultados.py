@@ -10,10 +10,10 @@ from sklearn.metrics import roc_auc_score,average_precision_score
 R=Path(__file__).resolve().parent;B=R/'independent_figures';D=B/'dados_derivados';sys.path.insert(0,str(B));sys.path.insert(0,str(R/'drive_src'))
 import recorte
 from stage1_charge import normalize_well_name
-names=['fig01_pocos_e_dominio','fig02_fluxo_pipeline_independente','fig03_custos_dijkstra_reproducao',
- 'fig04_acessibilidade_e_fontes_reproducao','fig05_densidade_e_pesos','fig06_blocos_e_folds_reconstruidos',
- 'fig07_roc_precision_recall_independente','fig08_ordenacao_acumulada_independente','fig09_shapley_independente',
- 'fig10_escore_e_suporte_independentes','figS1_gpr_formacoes_reproducao','figS2_dependencias_shapley_independentes',
+names=['fig01_pocos_e_dominio','fig04_custos_dijkstra',
+ 'fig05_acessibilidade_e_fontes','fig06_densidade_e_pesos','fig07_blocos_e_folds',
+ 'fig08_roc_precision_revocacao','fig09_shapley',
+ 'fig10_favorabilidade_e_suporte','figS1_gpr_formacoes_reproducao','figS2_dependencias_shapley_independentes',
  'figS3_suporte_independente','figS4_quadrantes_independentes','figS5_validacao_espessura_rf','figS6_cobertura_imputacao_rf']
 hashes={}
 for name in names:

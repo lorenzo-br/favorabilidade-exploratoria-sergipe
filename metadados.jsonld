@@ -1,0 +1,1170 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "metadados.jsonld",
+      "@type": "dcat:CatalogRecord",
+      "dct:conformsTo": {
+        "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+      },
+      "foaf:primaryTopic": {
+        "@id": "#dados"
+      }
+    },
+    {
+      "@id": "#dados",
+      "@type": "dcat:Dataset",
+      "dct:title": [
+        {
+          "@value": "Favorabilidade exploratória na Bacia de Sergipe: dados e código do artigo",
+          "@language": "pt-BR"
+        },
+        {
+          "@value": "Exploratory prospectivity in the Sergipe Basin: article data and code",
+          "@language": "en"
+        }
+      ],
+      "dct:description": [
+        {
+          "@value": "Base associada ao artigo de mapeamento de favorabilidade exploratória terrestre. Inclui 246 poços, 9.101 registros geoquímicos, controles de interpolação, predições por blocos espaciais e mapas de favorabilidade e suporte.",
+          "@language": "pt-BR"
+        },
+        {
+          "@value": "Data supporting a study of onshore exploratory prospectivity in the Sergipe Basin, Brazil. Includes 246 wells, 9,101 geochemical records, interpolation controls, spatial out-of-fold predictions and prospectivity and support maps.",
+          "@language": "en"
+        }
+      ],
+      "dct:creator": [
+        {
+          "@type": "foaf:Person",
+          "foaf:name": "Lorenzo Leopoldino Ansolin"
+        },
+        {
+          "@type": "foaf:Person",
+          "foaf:name": "Kenny Douglas Gretzkie"
+        },
+        {
+          "@type": "foaf:Person",
+          "foaf:name": "Rodrigo Ivan Goytia Mejia"
+        },
+        {
+          "@type": "foaf:Person",
+          "foaf:name": "Gerson Fauth"
+        }
+      ],
+      "dct:language": {
+        "@id": "http://id.loc.gov/vocabulary/iso639-2/por"
+      },
+      "dct:spatial": {
+        "@type": "dct:Location",
+        "rdfs:label": {
+          "@value": "Porção terrestre estudada da Bacia de Sergipe, Brasil",
+          "@language": "pt-BR"
+        },
+        "dct:relation": {
+          "@id": "reference/recorte_utilizado.geojson"
+        }
+      },
+      "dcat:keyword": [
+        {
+          "@value": "Sergipe",
+          "@language": "pt-BR"
+        },
+        {
+          "@value": "geoquímica de poços",
+          "@language": "pt-BR"
+        },
+        {
+          "@value": "favorabilidade exploratória",
+          "@language": "pt-BR"
+        },
+        {
+          "@value": "validação espacial",
+          "@language": "pt-BR"
+        },
+        {
+          "@value": "Random Forest",
+          "@language": "pt-BR"
+        },
+        {
+          "@value": "Sergipe Basin",
+          "@language": "en"
+        },
+        {
+          "@value": "geochemistry",
+          "@language": "en"
+        },
+        {
+          "@value": "petroleum prospectivity",
+          "@language": "en"
+        },
+        {
+          "@value": "spatial validation",
+          "@language": "en"
+        }
+      ],
+      "dcat:landingPage": {
+        "@id": "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
+      },
+      "dct:accessRights": {
+        "@id": "#acesso"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:provenance": {
+        "@id": "#proveniencia"
+      },
+      "dct:source": [
+        {
+          "@id": "https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-tecnicos/acervo-de-dados"
+        },
+        {
+          "@id": "https://reate.cprm.gov.br/anp/TERRESTRE"
+        }
+      ],
+      "dct:relation": [
+        {
+          "@id": "#artigo"
+        },
+        {
+          "@id": "#codigo"
+        },
+        {
+          "@id": "CITATION.cff"
+        },
+        {
+          "@id": "data/README.md"
+        },
+        {
+          "@id": "manifesto_insumos.json"
+        },
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@id": "data/base_compilada/atributos_do_classificador.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/auditoria_de_coordenadas.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/contribuicoes_shapley.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/controles_coqueiro_seco.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/controles_muribeca.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_0_coqueiro_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_0_muribeca_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_1_coqueiro_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_1_muribeca_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_2_coqueiro_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_2_muribeca_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_3_coqueiro_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_3_muribeca_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_4_coqueiro_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fold_4_muribeca_controles.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/fontes_dijkstra.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/intervalos_geoquimicos.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/intervalos_medidos_treino.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/pocos_classificados.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/predicoes_oof.csv#distribuicao"
+        },
+        {
+          "@id": "data/base_compilada/validacao_espessura_por_poco.csv#distribuicao"
+        },
+        {
+          "@id": "reference/quadrantes_grade_independente.csv#distribuicao"
+        },
+        {
+          "@id": "reference/favorabilidade_independente.tif#distribuicao"
+        },
+        {
+          "@id": "reference/favorabilidade_independente_recorte_provisorio.tif#distribuicao"
+        },
+        {
+          "@id": "reference/suporte_independente.tif#distribuicao"
+        },
+        {
+          "@id": "reference/suporte_independente_recorte_provisorio.tif#distribuicao"
+        },
+        {
+          "@id": "reference/recorte_utilizado.geojson#distribuicao"
+        }
+      ]
+    },
+    {
+      "@id": "#artigo",
+      "@type": "schema:ScholarlyArticle",
+      "dct:title": {
+        "@value": "Um Arcabouço Computacional em Dois Estágios para Mapeamento de Favorabilidade Exploratória com Dados Públicos Geoquímicos e Geofísicos: Aplicação na Bacia de Sergipe",
+        "@language": "pt-BR"
+      },
+      "dct:relation": {
+        "@id": "#dados"
+      }
+    },
+    {
+      "@id": "#codigo",
+      "@type": "schema:SoftwareSourceCode",
+      "dct:title": {
+        "@value": "Fluxo computacional de reprodução do artigo",
+        "@language": "pt-BR"
+      },
+      "schema:codeRepository": {
+        "@id": "https://github.com/lorenzo-br/favorabilidade-exploratoria-sergipe"
+      },
+      "dct:hasPart": [
+        {
+          "@id": "reproduzir.py"
+        },
+        {
+          "@id": "study/independent_figures/pesos_espaciais.py"
+        }
+      ],
+      "dct:relation": {
+        "@id": "requirements.txt"
+      },
+      "dct:description": {
+        "@value": "O código autoral segue a licença MIT. A adaptação da exponencial SVML tem termos próprios.",
+        "@language": "pt-BR"
+      }
+    },
+    {
+      "@id": "reproduzir.py",
+      "@type": "schema:SoftwareSourceCode",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      },
+      "dct:relation": {
+        "@id": "LICENSE"
+      }
+    },
+    {
+      "@id": "study/independent_figures/pesos_espaciais.py",
+      "@type": "schema:SoftwareSourceCode",
+      "dct:license": {
+        "@id": "study/independent_figures/LICENSE-SVML.txt"
+      }
+    },
+    {
+      "@id": "#acesso",
+      "@type": "dct:RightsStatement",
+      "rdfs:label": {
+        "@value": "Acesso ao repositório privado",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "O acesso à cópia no GitHub exige autenticação e permissão concedida no repositório.",
+        "@language": "pt-BR"
+      },
+      "dct:references": {
+        "@id": "README.md"
+      }
+    },
+    {
+      "@id": "#direitos-dados",
+      "@type": "dct:RightsStatement",
+      "rdfs:label": {
+        "@value": "Termos de reúso dos dados",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Os insumos externos seguem os termos das fontes. A licença dos dados derivados e a autorização de redistribuição das cópias de origem estão pendentes de confirmação.",
+        "@language": "pt-BR"
+      },
+      "dct:references": {
+        "@id": "data/README.md"
+      }
+    },
+    {
+      "@id": "#proveniencia",
+      "@type": "dct:ProvenanceStatement",
+      "rdfs:label": {
+        "@value": "Curadoria e processamento descritos no artigo",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "As tabelas e mapas derivam da seleção de poços, da curadoria geoquímica, do processamento geoespacial e da modelagem. O manifesto identifica as cópias usadas pelo fluxo. O dicionário descreve as fontes e as transformações.",
+        "@language": "pt-BR"
+      },
+      "dct:references": [
+        {
+          "@id": "manifesto_insumos.json"
+        },
+        {
+          "@id": "data/README.md"
+        },
+        {
+          "@id": "reproduzir.py"
+        },
+        {
+          "@id": "conferir_artigo.py"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/atributos_do_classificador.csv#distribuicao",
+      "dct:title": {
+        "@value": "Atributos do ajuste final",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Entradas e classes do Random Forest ajustado à amostra completa.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/atributos_do_classificador.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "24442",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/auditoria_de_coordenadas.csv#distribuicao",
+      "dct:title": {
+        "@value": "Auditoria das coordenadas",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Comparação entre posições reportadas, reprojetadas e do cadastro de referência.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/auditoria_de_coordenadas.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "14803",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/contribuicoes_shapley.csv#distribuicao",
+      "dct:title": {
+        "@value": "Contribuições de Shapley",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Decomposição do escore do ajuste final por poço.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/contribuicoes_shapley.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "38604",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/controles_coqueiro_seco.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Coqueiro Seco",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Indicadores geoquímicos agregados por poço na formação Coqueiro Seco, na amostra completa.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/controles_coqueiro_seco.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "1793",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/controles_muribeca.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Muribeca",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Indicadores geoquímicos agregados por poço na formação Muribeca, na amostra completa.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/controles_muribeca.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "2388",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_0_coqueiro_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Coqueiro Seco para o teste do grupo 0",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 0.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_0_coqueiro_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "404",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_0_muribeca_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Muribeca para o teste do grupo 0",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 0.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_0_muribeca_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "1766",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_1_coqueiro_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Coqueiro Seco para o teste do grupo 1",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 1.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_1_coqueiro_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "487",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_1_muribeca_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Muribeca para o teste do grupo 1",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 1.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_1_muribeca_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "2099",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_2_coqueiro_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Coqueiro Seco para o teste do grupo 2",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 2.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_2_coqueiro_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "405",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_2_muribeca_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Muribeca para o teste do grupo 2",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 2.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_2_muribeca_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "1695",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_3_coqueiro_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Coqueiro Seco para o teste do grupo 3",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 3.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_3_coqueiro_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "327",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_3_muribeca_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Muribeca para o teste do grupo 3",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 3.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_3_muribeca_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "2012",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_4_coqueiro_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Coqueiro Seco para o teste do grupo 4",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 4.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_4_coqueiro_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "354",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fold_4_muribeca_controles.csv#distribuicao",
+      "dct:title": {
+        "@value": "Controles de Muribeca para o teste do grupo 4",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 4.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fold_4_muribeca_controles.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "1882",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/fontes_dijkstra.csv#distribuicao",
+      "dct:title": {
+        "@value": "Fontes de Dijkstra",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Células selecionadas como fontes no grafo de acessibilidade.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/fontes_dijkstra.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "1199",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/intervalos_geoquimicos.csv#distribuicao",
+      "dct:title": {
+        "@value": "Intervalos geoquímicos",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Registros de planilha após curadoria e imputação seletiva. As linhas podem representar registros repetidos.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/intervalos_geoquimicos.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "998698",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/intervalos_medidos_treino.csv#distribuicao",
+      "dct:title": {
+        "@value": "Intervalos medidos de treino",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Intervalos usados no ajuste do regressor de espessura.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/intervalos_medidos_treino.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "692",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/pocos_classificados.csv#distribuicao",
+      "dct:title": {
+        "@value": "Poços classificados",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "População de classificação após desagrupamento espacial.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/pocos_classificados.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "14710",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/predicoes_oof.csv#distribuicao",
+      "dct:title": {
+        "@value": "Predições de teste por poço",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Escores computados nos cinco grupos espaciais de teste.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/predicoes_oof.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "17418",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "data/base_compilada/validacao_espessura_por_poco.csv#distribuicao",
+      "dct:title": {
+        "@value": "Validação da espessura",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Predições de espessura por intervalo com exclusão de todo o poço no ajuste.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "data/base_compilada/validacao_espessura_por_poco.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "509",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "reference/quadrantes_grade_independente.csv#distribuicao",
+      "dct:title": {
+        "@value": "Quadrantes de favorabilidade e suporte",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Contagem de centros de célula por faixa de escore (0,25) e suporte (0,35) no recorte de apresentação.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "reference/quadrantes_grade_independente.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      },
+      "dcat:byteSize": {
+        "@value": "233",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "data/base_compilada/csvw-metadata.json"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "reference/favorabilidade_independente.tif#distribuicao",
+      "dct:title": {
+        "@value": "Mapa de favorabilidade na grade integral",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Escore relativo de favorabilidade do modelo final. Grade de cálculo integral em EPSG:31984, com células de 250 m × 250 m.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "reference/favorabilidade_independente.tif"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/image/tiff"
+      },
+      "dcat:byteSize": {
+        "@value": "6168646",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "https://epsg.io/31984"
+        },
+        {
+          "@id": "reference/recorte_utilizado.geojson"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "reference/favorabilidade_independente_recorte_provisorio.tif#distribuicao",
+      "dct:title": {
+        "@value": "Mapa de favorabilidade no recorte",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Escore relativo de favorabilidade do modelo final. Grade de apresentação em EPSG:31984, com −9999 fora do domínio.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "reference/favorabilidade_independente_recorte_provisorio.tif"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/image/tiff"
+      },
+      "dcat:byteSize": {
+        "@value": "6168664",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "https://epsg.io/31984"
+        },
+        {
+          "@id": "reference/recorte_utilizado.geojson"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "reference/suporte_independente.tif#distribuicao",
+      "dct:title": {
+        "@value": "Mapa de suporte geoquímico na grade integral",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Índice que combina distribuição de controles e variâncias preditivas. Grade de cálculo integral em EPSG:31984, com células de 250 m × 250 m.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "reference/suporte_independente.tif"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/image/tiff"
+      },
+      "dcat:byteSize": {
+        "@value": "6168646",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "https://epsg.io/31984"
+        },
+        {
+          "@id": "reference/recorte_utilizado.geojson"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "reference/suporte_independente_recorte_provisorio.tif#distribuicao",
+      "dct:title": {
+        "@value": "Mapa de suporte geoquímico no recorte",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Índice que combina distribuição de controles e variâncias preditivas. Grade de apresentação em EPSG:31984, com −9999 fora do domínio.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "reference/suporte_independente_recorte_provisorio.tif"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/image/tiff"
+      },
+      "dcat:byteSize": {
+        "@value": "6168664",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "https://epsg.io/31984"
+        },
+        {
+          "@id": "reference/recorte_utilizado.geojson"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Distribution",
+      "@id": "reference/recorte_utilizado.geojson#distribuicao",
+      "dct:title": {
+        "@value": "Recorte de apresentação",
+        "@language": "pt-BR"
+      },
+      "dct:description": {
+        "@value": "Geometria do contorno operacional em longitude e latitude WGS 84 usado para apresentar os mapas.",
+        "@language": "pt-BR"
+      },
+      "dcat:downloadURL": {
+        "@id": "reference/recorte_utilizado.geojson"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+      },
+      "dcat:byteSize": {
+        "@value": "3406",
+        "@type": "xsd:decimal"
+      },
+      "dct:rights": {
+        "@id": "#direitos-dados"
+      },
+      "dct:relation": [
+        {
+          "@id": "https://www.rfc-editor.org/rfc/rfc7946"
+        }
+      ]
+    }
+  ]
+}

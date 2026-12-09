@@ -1,0 +1,410 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "pt-BR"
+    }
+  ],
+  "dc:title": "Tabelas de favorabilidade exploratória na Bacia de Sergipe",
+  "dc:description": "Dicionário de dados legível por máquina para as tabelas compiladas e os quadrantes de apresentação.",
+  "dialect": {
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "header": true
+  },
+  "null": [
+    ""
+  ],
+  "tables": [
+    {
+      "url": "atributos_do_classificador.csv",
+      "dc:title": "Atributos do ajuste final",
+      "dc:description": "Entradas e classes do Random Forest ajustado à amostra completa.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Charge_Access", "datatype": "double", "dc:description": "Índice relativo de acessibilidade da carga.", "required": true},
+          {"name": "Dist_Fault", "datatype": "double", "dc:description": "Distância às falhas em metros.", "required": true},
+          {"name": "Fault_Density", "datatype": "double", "dc:description": "Índice de densidade de falhas.", "required": true},
+          {"name": "Isopach", "datatype": "double", "dc:description": "Espessura sedimentar em metros.", "required": true},
+          {"name": "Basement_Depth", "datatype": "double", "dc:description": "Profundidade do embasamento em metros.", "required": true},
+          {"name": "well_id", "datatype": "string", "dc:description": "Identificador do poço na tabela de classificação.", "required": true},
+          {"name": "Target", "datatype": "integer", "dc:description": "Classe do poço. 0 indica seco sem indícios e 1 indica descoberta.", "required": true}
+        ],
+        "primaryKey": "well_id",
+        "foreignKeys": [
+          {
+            "columnReference": "well_id",
+            "reference": {
+              "resource": "pocos_classificados.csv",
+              "columnReference": "well_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "url": "auditoria_de_coordenadas.csv",
+      "dc:title": "Auditoria das coordenadas",
+      "dc:description": "Comparação entre posições reportadas, reprojetadas e do cadastro de referência.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Norm_Poco", "datatype": "string", "dc:description": "Identificador normalizado na preparação da base geoquímica.", "required": true},
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste de origem em metros, preservada para a auditoria."},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte de origem em metros, preservada para a auditoria."},
+          {"name": "LATITUDE", "datatype": "double", "dc:description": "Latitude de origem em graus decimais."},
+          {"name": "LONGITUDE", "datatype": "double", "dc:description": "Longitude de origem em graus decimais."},
+          {"name": "x_geografico", "datatype": "double", "dc:description": "Coordenada leste em metros reprojetada da longitude e da latitude para EPSG:31984."},
+          {"name": "y_geografico", "datatype": "double", "dc:description": "Coordenada norte em metros reprojetada da longitude e da latitude para EPSG:31984."},
+          {"name": "dif_xy_geografico_m", "datatype": "double", "dc:description": "Distância em metros entre o par de origem X/Y e a reprojeção das coordenadas geográficas."},
+          {"name": "key", "datatype": "string", "dc:description": "Chave utilizada para associar o poço ao cadastro de referência."},
+          {"name": "well_id", "datatype": "string", "dc:description": "Identificador do poço no cadastro de referência, quando associado."},
+          {"name": "x_utm", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984)."},
+          {"name": "y_utm", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984)."},
+          {"name": "dif_anp_geografico_m", "datatype": "double", "dc:description": "Distância em metros entre a reprojeção e a posição no cadastro de referência."},
+          {"name": "excluido_geoq_inconsistencia", "datatype": {"base": "boolean", "format": "True|False"}, "dc:description": "Indica exclusão da geoquímica e das referências estratigráficas por divergência de posição.", "required": true}
+        ],
+        "primaryKey": "Norm_Poco"
+      }
+    },
+    {
+      "url": "contribuicoes_shapley.csv",
+      "dc:title": "Contribuições de Shapley",
+      "dc:description": "Decomposição do escore do ajuste final por poço.",
+      "tableSchema": {
+        "columns": [
+          {"name": "well_id", "datatype": "string", "dc:description": "Identificador do poço na tabela de classificação.", "required": true},
+          {"name": "Charge_Access", "datatype": "double", "dc:description": "Contribuição assinada do atributo Charge_Access para o escore.", "required": true},
+          {"name": "Dist_Fault", "datatype": "double", "dc:description": "Contribuição assinada do atributo Dist_Fault para o escore.", "required": true},
+          {"name": "Fault_Density", "datatype": "double", "dc:description": "Contribuição assinada do atributo Fault_Density para o escore.", "required": true},
+          {"name": "Isopach", "datatype": "double", "dc:description": "Contribuição assinada do atributo Isopach para o escore.", "required": true},
+          {"name": "Basement_Depth", "datatype": "double", "dc:description": "Contribuição assinada do atributo Basement_Depth para o escore.", "required": true},
+          {"name": "base_value", "datatype": "double", "dc:description": "Escore esperado na distribuição de referência.", "required": true},
+          {"name": "prediction", "datatype": "double", "dc:description": "Escore do ajuste final. Soma do valor de referência e das contribuições.", "required": true}
+        ],
+        "primaryKey": "well_id",
+        "foreignKeys": [
+          {
+            "columnReference": "well_id",
+            "reference": {
+              "resource": "pocos_classificados.csv",
+              "columnReference": "well_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "url": "controles_coqueiro_seco.csv",
+      "dc:title": "Controles de Coqueiro Seco",
+      "dc:description": "Indicadores geoquímicos agregados por poço na formação Coqueiro Seco, na amostra completa.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "controles_muribeca.csv",
+      "dc:title": "Controles de Muribeca",
+      "dc:description": "Indicadores geoquímicos agregados por poço na formação Muribeca, na amostra completa.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_0_coqueiro_controles.csv",
+      "dc:title": "Controles de Coqueiro Seco para o teste do grupo 0",
+      "dc:description": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 0.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_0_muribeca_controles.csv",
+      "dc:title": "Controles de Muribeca para o teste do grupo 0",
+      "dc:description": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 0.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_1_coqueiro_controles.csv",
+      "dc:title": "Controles de Coqueiro Seco para o teste do grupo 1",
+      "dc:description": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 1.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_1_muribeca_controles.csv",
+      "dc:title": "Controles de Muribeca para o teste do grupo 1",
+      "dc:description": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 1.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_2_coqueiro_controles.csv",
+      "dc:title": "Controles de Coqueiro Seco para o teste do grupo 2",
+      "dc:description": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 2.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_2_muribeca_controles.csv",
+      "dc:title": "Controles de Muribeca para o teste do grupo 2",
+      "dc:description": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 2.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_3_coqueiro_controles.csv",
+      "dc:title": "Controles de Coqueiro Seco para o teste do grupo 3",
+      "dc:description": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 3.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_3_muribeca_controles.csv",
+      "dc:title": "Controles de Muribeca para o teste do grupo 3",
+      "dc:description": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 3.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_4_coqueiro_controles.csv",
+      "dc:title": "Controles de Coqueiro Seco para o teste do grupo 4",
+      "dc:description": "Controles da formação Coqueiro Seco recalculados nos grupos de treino da rodada 4.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fold_4_muribeca_controles.csv",
+      "dc:title": "Controles de Muribeca para o teste do grupo 4",
+      "dc:description": "Controles da formação Muribeca recalculados nos grupos de treino da rodada 4.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "SPI_total", "datatype": "double", "dc:description": "Soma por poço das parcelas (S1 + S2) × ρ × espessura / 1000.", "required": true},
+          {"name": "Q_exp", "datatype": "double", "dc:description": "Q_proxy do artigo. Soma por poço das parcelas (S1 + S2 × TR) × ρ × espessura / 1000.", "required": true}
+        ],
+        "primaryKey": "Poco"
+      }
+    },
+    {
+      "url": "fontes_dijkstra.csv",
+      "dc:title": "Fontes de Dijkstra",
+      "dc:description": "Células selecionadas como fontes no grafo de acessibilidade.",
+      "tableSchema": {
+        "columns": [
+          {"name": "linha", "datatype": "integer", "dc:description": "Índice de linha contado a partir de zero, do norte para o sul.", "required": true},
+          {"name": "coluna", "datatype": "integer", "dc:description": "Índice de coluna contado a partir de zero, do oeste para o leste.", "required": true},
+          {"name": "x_utm_m", "datatype": "double", "dc:description": "Coordenada leste do centro da célula em metros (EPSG:31984).", "required": true},
+          {"name": "y_utm_m", "datatype": "double", "dc:description": "Coordenada norte do centro da célula em metros (EPSG:31984).", "required": true},
+          {"name": "distancia_controle_mais_proximo_km", "datatype": "double", "dc:description": "Distância em quilômetros do centro da célula ao controle geoquímico mais próximo.", "required": true}
+        ],
+        "primaryKey": [
+          "linha",
+          "coluna"
+        ]
+      }
+    },
+    {
+      "url": "intervalos_geoquimicos.csv",
+      "dc:title": "Intervalos geoquímicos",
+      "dc:description": "Registros de planilha após curadoria e imputação seletiva. As linhas podem representar registros repetidos.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "Topo", "datatype": "double", "dc:description": "Profundidade do topo do intervalo em metros."},
+          {"name": "Base", "datatype": "double", "dc:description": "Profundidade da base medida ou estimada em metros."},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "S1", "datatype": "double", "dc:description": "Hidrocarbonetos livres medidos por Rock-Eval, em mg de hidrocarbonetos por g de rocha."},
+          {"name": "S2", "datatype": "double", "dc:description": "Potencial de hidrocarbonetos medido por Rock-Eval, em mg de hidrocarbonetos por g de rocha."},
+          {"name": "Tmax", "datatype": "double", "dc:description": "Temperatura do pico S2 em graus Celsius."},
+          {"name": "Ro", "datatype": "double", "dc:description": "Reflectância da vitrinita em porcentagem."},
+          {"name": "src_name", "datatype": "string", "dc:description": "Planilha de origem. O valor bloco corresponde a bloco_map_v3.xlsx.", "required": true},
+          {"name": "Source_Unit", "datatype": "string", "dc:description": "Formação atribuída. Coqueiro Seco, Muribeca ou Outras.", "required": true},
+          {"name": "base_missing_raw", "datatype": {"base": "boolean", "format": "True|False"}, "dc:description": "A base estava ausente no registro de origem.", "required": true},
+          {"name": "base_imputada_rf", "datatype": {"base": "boolean", "format": "True|False"}, "dc:description": "A base foi estimada pelo regressor Random Forest.", "required": true},
+          {"name": "base_zero_substituida", "datatype": {"base": "boolean", "format": "True|False"}, "dc:description": "A base foi substituída quando a medida coincidia com o topo.", "required": true}
+        ]
+      }
+    },
+    {
+      "url": "intervalos_medidos_treino.csv",
+      "dc:title": "Intervalos medidos de treino",
+      "dc:description": "Intervalos usados no ajuste do regressor de espessura.",
+      "tableSchema": {
+        "columns": [
+          {"name": "Poco", "datatype": "string", "dc:description": "Identificador normalizado do poço na integração geoquímica.", "required": true},
+          {"name": "Topo", "datatype": "double", "dc:description": "Profundidade do topo do intervalo em metros.", "required": true},
+          {"name": "Base", "datatype": "double", "dc:description": "Profundidade da base medida em metros.", "required": true},
+          {"name": "X", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Y", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Source_Unit", "datatype": "string", "dc:description": "Formação atribuída. Coqueiro Seco, Muribeca ou Outras.", "required": true},
+          {"name": "espessura_medida", "datatype": "double", "dc:description": "Espessura medida do intervalo em metros.", "required": true}
+        ],
+        "primaryKey": [
+          "Poco",
+          "Topo",
+          "Base",
+          "Source_Unit"
+        ]
+      }
+    },
+    {
+      "url": "pocos_classificados.csv",
+      "dc:title": "Poços classificados",
+      "dc:description": "População de classificação após desagrupamento espacial.",
+      "tableSchema": {
+        "columns": [
+          {"name": "well_id", "datatype": "string", "dc:description": "Identificador do poço na tabela de classificação.", "required": true},
+          {"name": "x_utm", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "y_utm", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Target", "datatype": "integer", "dc:description": "Classe do poço. 0 indica seco sem indícios e 1 indica descoberta.", "required": true},
+          {"name": "population", "datatype": "string", "dc:description": "Nome da classe. barren_dry indica seco sem indícios e discoveries indica descoberta.", "required": true}
+        ],
+        "primaryKey": "well_id"
+      }
+    },
+    {
+      "url": "predicoes_oof.csv",
+      "dc:title": "Predições de teste por poço",
+      "dc:description": "Escores computados nos cinco grupos espaciais de teste.",
+      "tableSchema": {
+        "columns": [
+          {"name": "well_id", "datatype": "string", "dc:description": "Identificador do poço na tabela de classificação.", "required": true},
+          {"name": "x_utm", "datatype": "double", "dc:description": "Coordenada leste em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "y_utm", "datatype": "double", "dc:description": "Coordenada norte em metros no SIRGAS 2000 / UTM 24S (EPSG:31984).", "required": true},
+          {"name": "Target", "datatype": "integer", "dc:description": "Classe do poço. 0 indica seco sem indícios e 1 indica descoberta.", "required": true},
+          {"name": "fold", "datatype": "integer", "dc:description": "Grupo de teste espacial, de 0 a 4.", "required": true},
+          {"name": "escore_oof_experimento_independente", "datatype": "double", "dc:description": "Escore de favorabilidade do poço fora da amostra de ajuste.", "required": true}
+        ],
+        "primaryKey": "well_id",
+        "foreignKeys": [
+          {
+            "columnReference": "well_id",
+            "reference": {
+              "resource": "pocos_classificados.csv",
+              "columnReference": "well_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "url": "validacao_espessura_por_poco.csv",
+      "dc:title": "Validação da espessura",
+      "dc:description": "Predições de espessura por intervalo com exclusão de todo o poço no ajuste.",
+      "tableSchema": {
+        "columns": [
+          {"name": "poco", "datatype": "string", "dc:description": "Identificador normalizado do poço cujo intervalo foi testado.", "required": true},
+          {"name": "topo_m", "datatype": "double", "dc:description": "Profundidade do topo do intervalo em metros.", "required": true},
+          {"name": "formacao", "datatype": "string", "dc:description": "Formação do intervalo medido.", "required": true},
+          {"name": "observado_m", "datatype": "double", "dc:description": "Espessura observada em metros.", "required": true},
+          {"name": "estimado_rf_m", "datatype": "double", "dc:description": "Espessura estimada pelo Random Forest em metros.", "required": true},
+          {"name": "constante_10m_m", "datatype": "double", "dc:description": "Valor de referência constante de 10 metros.", "required": true},
+          {"name": "mediana_treino_m", "datatype": "double", "dc:description": "Espessura mediana dos intervalos do grupo de treino em metros.", "required": true}
+        ]
+      }
+    },
+    {
+      "url": "../../reference/quadrantes_grade_independente.csv",
+      "dc:title": "Quadrantes de favorabilidade e suporte",
+      "dc:description": "Contagem de centros de célula por faixa de escore (0,25) e suporte (0,35) no recorte de apresentação.",
+      "tableSchema": {
+        "columns": [
+          {"name": "categoria", "datatype": "string", "dc:description": "Combinação das classes de escore e suporte.", "required": true},
+          {"name": "celulas", "datatype": "integer", "dc:description": "Quantidade de centros de célula do recorte na categoria.", "required": true},
+          {"name": "percentual", "datatype": "double", "dc:description": "Percentual de centros de célula do recorte na categoria.", "required": true}
+        ],
+        "primaryKey": "categoria"
+      }
+    }
+  ]
+}

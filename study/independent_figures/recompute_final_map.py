@@ -11,7 +11,7 @@ import pandas as pd
 from scipy.ndimage import distance_transform_edt,gaussian_filter
 from sklearn.ensemble import RandomForestClassifier
 from PIL import Image,TiffImagePlugin
-from read_raster import read_geotiff
+from pesos_espaciais import pesos_espaciais
 BASE=Path(__file__).resolve().parent;ROOT=BASE.parent
 w=pd.read_csv(BASE/'raw/fault_well_metrics.csv');w=w[w.population.isin(['barren_dry','discoveries'])].copy()
 w['cellx']=np.floor(w.x_utm/1000).astype(int);w['celly']=np.floor(w.y_utm/1000).astype(int)
@@ -23,8 +23,7 @@ d=np.load(BASE/'derived/dijkstra_independente.npz');layer=np.load(BASE/'derived/
 fault=d['fault'];access=d['access'];dist=distance_transform_edt(~fault)*250.;density=gaussian_filter(fault.astype(float),sigma=8.)
 isopach=layer['isopach'];basement=layer['basement'];arrs=[access,dist,density,isopach,basement]
 X=np.column_stack([a[py,px] for a in arrs]);y=w.Target.to_numpy();coords=w[['x_utm','y_utm']].to_numpy()
-delta=coords[:,None,:]-coords[None,:,:];rho=np.mean(np.exp(-.5*np.sum(delta*delta,axis=-1)/(8000.**2))/(2*np.pi*8000.**2),axis=1)
-weights=1/(rho+.05*rho.max());weights*=len(coords)/weights.sum()
+weights=pesos_espaciais(coords)
 rf=RandomForestClassifier(n_estimators=150,max_depth=6,random_state=42).fit(X,y,sample_weight=weights)
 gridscore=np.empty(access.size,dtype=np.float32);step=30000
 for i in range(0,len(gridscore),step):
@@ -57,13 +56,8 @@ def save_geotiff(path,arr):
         assert im.size==(nx,ny) and 31984 in im.tag_v2[34735] and np.array_equal(np.asarray(im),f)
 save_geotiff('favorabilidade_independente.tif',gridscore)
 save_geotiff('suporte_independente.tif',support)
-historic,_=read_geotiff(ROOT/'verify_oct27/new/favorability_map.tif')
-diff=np.abs(gridscore-historic)
 report={'wells':len(w),'score_min':float(gridscore.min()),'score_max':float(gridscore.max()),
         'score_mean':float(gridscore.mean()),'support_max':float(support.max()),
-        'score_difference_historical_grid':{'mean_abs':float(diff.mean()),'median_abs':float(np.median(diff)),
-           'pearson_correlation':float(np.corrcoef(gridscore.ravel(),historic.ravel())[0,1]),
-           'mae_at_wells':float(np.mean(diff[py,px]))},
         'n_geochemical_control_wells':len(ctrl),'rf_n_estimators':150,'rf_max_depth':6,
         'shap_method':'Exact Shapley coalition enumeration with empirical interventional background of all 246 model-training wells'}
 (BASE/'dados_derivados/mapa_independente_metadados.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')

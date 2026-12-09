@@ -23,7 +23,6 @@ def main():
         'intervalos_geoquimicos.csv':DATA/'intervalos_apos_imputacao_rf.csv',
         'intervalos_medidos_treino.csv':DATA/'intervalos_medidos_treino_rf.csv',
         'validacao_espessura_por_poco.csv':DATA/'espessura_oof_por_poco.csv',
-        'sensibilidade_qproxy_10m.csv':DATA/'qexp_rf_e_10m_coordenadas_corrigidas.csv',
         'auditoria_de_coordenadas.csv':DATA/'auditoria_coordenadas_geoquimica.csv',
         'predicoes_oof.csv':DATA/'predicoes_oof_experimento.csv',
         'atributos_do_classificador.csv':DATA/'atributos_pocos_modelo_independente.csv',
@@ -48,9 +47,9 @@ def main():
         'X e Y são coordenadas projetadas do cenário independente em SIRGAS 2000 / UTM 24S, em metros.',
         'Base e Topo representam intervalos amostrados em metros; uma base estimada é topo mais espessura prevista.',
         'As linhas de diferentes planilhas foram preservadas; coincidências são candidatas a duplicidade, não duplicatas comprovadas.',
-        'Valores em tabelas históricas e premissas de origem e uso devem ser verificados antes de distribuição pública.'
+        'A origem e os termos dos insumos externos estão descritos no README.'
     ],'arquivos':[]}
-    for path in sorted(OUT.glob('*.csv')):
+    for path in (OUT / name for name in sorted([*tables, 'pocos_classificados.csv'])):
         data=path.read_bytes()
         info['arquivos'].append({'arquivo':path.name,'bytes':len(data),
            'sha256':hashlib.sha256(data).hexdigest(),
