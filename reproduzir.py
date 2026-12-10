@@ -36,7 +36,7 @@ def main():
                 "PYTHONUTF8":"1"})
     out=ROOT/"outputs";out.mkdir(exist_ok=True)
     (out/"comparacao_referencia.json").unlink(missing_ok=True)
-    packages=["numpy","pandas","scipy","scikit-learn","matplotlib","pillow","pypdf","openpyxl","xlrd"]
+    packages=["numpy","pandas","scipy","scikit-learn","matplotlib","pillow","pypdf","openpyxl"]
     env_record={"python":sys.version,"python_executable":sys.executable,
                 "platform":platform.platform(),"machine":platform.machine(),
                 "packages":{p:importlib.metadata.version(p) for p in packages},

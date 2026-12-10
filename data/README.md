@@ -116,8 +116,10 @@ geoquímico mais próximo em quilômetros.
 
 Os [GeoTIFFs de referência](../reference/) têm 1.407 linhas, 1.096 colunas e
 células de 250 m × 250 m em EPSG:31984. O canto superior esquerdo da grade está
-em 672.500 m leste e 9.031.250 m norte. Nos GeoTIFFs recortados, `-9999` indica
-células cujo centro está fora do domínio. O recorte inclui 371.206 células, que
+em 672.500 m leste e 9.031.250 m norte. Os GeoTIFFs de referência contêm a grade
+completa. Execute `python study/independent_figures/gerar_rasters_recortados.py --referencia`
+para exportar os mapas com `-9999` em células cujo centro está fora do domínio.
+O recorte inclui 371.206 células, que
 somam 23.200,375 km². [`recorte_utilizado.geojson`](../reference/recorte_utilizado.geojson)
 contém a geometria de apresentação em longitude/latitude (WGS 84).
 [`quadrantes_grade_independente.csv`](../reference/quadrantes_grade_independente.csv)
@@ -141,8 +143,7 @@ constam de `study/drive_src/input_manifest.json` na revisão `95ca177`.
 | Insumo | Conteúdo usado |
 |---|---|
 | `study/drive_src/GQ_I.xlsx` a `GQ_IV.xlsx` | Intervalos e geoquímica na aba `Análise Geoquímica`. |
-| `study/drive_src/bloco_map_v3.xlsx` | Amostras e dados de coordenadas na aba `Planilha2`. |
-| `study/drive_src/Fm_Coqueiro.xls` e `Fm_Muribeca.xls` | Referências de profundidade para associar amostras às formações. |
+| `study/drive_src/bloco_map_v3.xlsx` | Amostras, coordenadas e limites estratigráficos na aba `Planilha2`. Os limites são reconstituídos por formação em cada conjunto de treino. |
 | `study/independent_figures/raw/wells.csv` | Cópia de `Tabela_pocos_2025_Outubro_12.csv`, identificada pelo mesmo SHA-256 no manifesto da execução de origem. O cadastro da ANP é delimitado por ponto e vírgula e lido em Latin-1. |
 | `study/independent_figures/raw/fault_well_metrics.csv` | Tabela intermediária do projeto, com classes e coordenadas usadas na execução do artigo. `auditar_base.py` reconstrói a seleção e confronta a tabela com o cadastro. |
 | `study/independent_figures/raw/HSEAL_ISOPACA.txt` | Cópia de `HSEAL_ISOPACA_SEDIMENTOS_Time_GEOG.txt`, verificada pelo SHA-256 do manifesto de origem. Contém longitude, latitude e tempo duplo de trânsito em milissegundos. O fluxo aplica velocidade intervalar de 2.500 m/s. |

@@ -33,12 +33,13 @@ assert ROI.any() and not ROI.all()
 plot_minx=recorte.all_xy[:,0].min()/1000-4;plot_maxx=recorte.all_xy[:,0].max()/1000+4
 plot_miny=recorte.all_xy[:,1].min()/1000-4;plot_maxy=recorte.all_xy[:,1].max()/1000+4
 
-def save(fig,name):
-    map_names=('fig01_','fig04_','fig05_','fig06_','fig07_','fig10_','figS1_','figS3_','figS4_')
-    if name.startswith(map_names):
-        fig.text(.5,-.006,'Imputação RF exploratória · '+recorte.LABEL,ha='center',va='top',fontsize=7.5,color='#435968')
-    else:
-        fig.text(.5,-.006,'Cenário exploratório: espessuras estimadas por Random Forest',ha='center',va='top',fontsize=7.5,color='#435968')
+def save(fig, name, *, include_footer=True):
+    if include_footer:
+        map_names=('fig01_','fig04_','fig05_','fig06_','fig07_','fig10_','figS1_','figS3_','figS4_')
+        if name.startswith(map_names):
+            fig.text(.5,-.006,'Imputação RF exploratória · '+recorte.LABEL,ha='center',va='top',fontsize=7.5,color='#435968')
+        else:
+            fig.text(.5,-.006,'Cenário exploratório: espessuras estimadas por Random Forest',ha='center',va='top',fontsize=7.5,color='#435968')
     for extn in ('png','pdf','svg'):
         buf=io.BytesIO()
         fig.savefig(buf,format=extn,dpi=300,bbox_inches='tight',pad_inches=.12)
@@ -84,6 +85,33 @@ def title(fig,text,sub=''):
     fig.suptitle(text,fontsize=14,fontweight='bold',color=INK,y=.985)
     if sub:fig.text(.5,.948,sub,ha='center',va='top',fontsize=9,color='#4e5e6d')
 
+def plot_dijkstra_costs(cost, min_cost):
+    fig,axes=plt.subplots(1,2,figsize=(11.8,7.7),layout='constrained')
+    for ax in axes:mapaxis(ax)
+    im=axes[0].imshow(cost,origin='upper',extent=ext,cmap='viridis_r',vmin=.2,vmax=1.,interpolation='nearest',rasterized=True)
+    panel(axes[0],'A  Custo relativo por célula');cbar(fig,im,axes[0],'1 / condutância relativa')
+    im=axes[1].imshow(min_cost/1000,origin='upper',extent=ext,cmap='cividis',interpolation='nearest',rasterized=True)
+    panel(axes[1],'B  Menor custo acumulado');cbar(fig,im,axes[1],'Custo acumulado (km equivalentes)')
+    return fig
+
+def plot_accessibility(access, segments, controls, sources_km):
+    fig, ax = plt.subplots(figsize=(8, 8.2), layout='constrained')
+    mapaxis(ax)
+    im = ax.imshow(access, origin='upper', extent=ext, cmap='inferno',
+                   interpolation='nearest', rasterized=True)
+    controls_in = controls.loc[recorte.contains(controls.X, controls.Y)]
+    ax.scatter(controls_in.X / 1000, controls_in.Y / 1000, s=19, marker='o',
+               facecolors='white', edgecolors='#1b3845', linewidths=.6, zorder=5,
+               label='Controles geoquímicos no recorte')
+    sources_m = sources_km * 1000
+    sources_in = sources_km[recorte.contains(sources_m[:, 0], sources_m[:, 1])]
+    ax.scatter(sources_in[:, 0], sources_in[:, 1], s=54, marker='*', color='#ffe78a', edgecolors='#1a2530',
+               linewidths=.5, zorder=6, label=f'Fontes no recorte ({len(sources_in)} de {len(sources_km)})')
+    fault_lines(ax, segments, color='white', alpha=.13, lw=.3)
+    cbar(fig, im, ax, 'Índice relativo de acessibilidade')
+    ax.legend(loc='lower left', fontsize=8.2, framealpha=.92)
+    return fig
+
 def main():
     (OUTDATA/'recorte_utilizado.geojson').write_text(json.dumps(recorte.as_geojson(),ensure_ascii=False),encoding='utf-8')
     pd.DataFrame({'well_id':W.well_id,'population':W.population,'dentro_recorte':W.dentro_recorte}).to_csv(OUTDATA/'pocos_dentro_e_fora_recorte.csv',index=False)
@@ -107,30 +135,14 @@ def main():
              Line2D([0],[0],marker='o',color='none',markerfacecolor='#8c98a4',markeredgecolor='none',markersize=6,label=f"Secos sem indícios ({int(((W.Target==0)&W.dentro_recorte).sum())})"),
              Line2D([0],[0],marker='^',color='none',markerfacecolor=RED,markeredgecolor='white',markersize=7,label=f"Descobertas ({int(((W.Target==1)&W.dentro_recorte).sum())})")]
     ax.legend(handles=handles,loc='lower right',fontsize=8.5,framealpha=.96)
-    ax.set_title('Poços e dados estruturais',loc='left',pad=10,fontweight='bold',color=INK)
-    save(fig,'fig01_pocos_e_dominio')
+    save(fig,'fig01_pocos_e_dominio', include_footer=False)
 
-    # 03. Dijkstra cost surfaces, independent polygon rasterization.
-    fig,axes=plt.subplots(1,2,figsize=(11.8,7.7),layout='constrained')
-    for ax in axes:mapaxis(ax)
-    im=axes[0].imshow(dj['cost'],origin='upper',extent=ext,cmap='viridis_r',vmin=.2,vmax=1.,interpolation='nearest',rasterized=True)
-    panel(axes[0],'A  Custo relativo por célula');cbar(fig,im,axes[0],'1 / condutância relativa')
-    im=axes[1].imshow(dj['min_cost']/1000,origin='upper',extent=ext,cmap='cividis',interpolation='nearest',rasterized=True)
-    in_sources=recorte.contains(sx*1000,sy*1000)
-    axes[1].scatter(sx[in_sources],sy[in_sources],s=28,marker='*',color='#f7de81',edgecolors='#24364a',linewidths=.35,zorder=5)
-    panel(axes[1],'B  Menor custo acumulado');cbar(fig,im,axes[1],'Custo acumulado (km equivalentes)')
-    fig.suptitle('Custo estrutural e caminhos mínimos',fontweight='bold',fontsize=14,color=INK)
-    save(fig,'fig04_custos_dijkstra')
+    # 04. Dijkstra cost surfaces, independent polygon rasterization.
+    save(plot_dijkstra_costs(dj['cost'],dj['min_cost']),'fig04_custos_dijkstra', include_footer=False)
 
-    # 04. Accessibility with source locations and controls.
-    fig,ax=plt.subplots(figsize=(8,8.2),layout='constrained');mapaxis(ax)
-    im=ax.imshow(dj['access'],origin='upper',extent=ext,cmap='inferno',interpolation='nearest',rasterized=True)
-    ctrl_in=ctrl.loc[recorte.contains(ctrl.X.to_numpy(),ctrl.Y.to_numpy())]
-    ax.scatter(ctrl_in.X/1000,ctrl_in.Y/1000,s=19,marker='o',facecolors='white',edgecolors='#1b3845',linewidths=.6,zorder=5,label='Controles geoquímicos no recorte')
-    ax.scatter(sx[in_sources],sy[in_sources],s=54,marker='*',color='#ffe78a',edgecolors='#1a2530',linewidths=.5,zorder=6,label=f'Fontes no recorte ({int(in_sources.sum())} de 25)')
-    fault_lines(ax,segments,color='white',alpha=.13,lw=.3);cbar(fig,im,ax,'Índice relativo de acessibilidade')
-    ax.legend(loc='lower left',fontsize=8.2,framealpha=.92);ax.set_title('Acessibilidade e fontes selecionadas',loc='left',fontweight='bold',color=INK)
-    save(fig,'fig05_acessibilidade_e_fontes')
+    # 05. Accessibility surface derived from the regional geochemical controls.
+    fig = plot_accessibility(dj['access'], segments, ctrl, np.column_stack((sx, sy)))
+    save(fig, 'fig05_acessibilidade_e_fontes', include_footer=False)
 
     # 05. Full-population KDE and exact project weights.
     coords=W[['x_utm','y_utm']].to_numpy(float);dv=coords[:,None,:]-coords[None,:,:]
@@ -150,32 +162,21 @@ def main():
     sc=axes[1].scatter(coords[in_wells,0]/1000,coords[in_wells,1]/1000,c=weights[in_wells],s=18+weights[in_wells]*6,cmap='viridis',edgecolors='white',linewidth=.2,zorder=4)
     panel(axes[1],'B  Pesos relativos por poço');cbar(fig,sc,axes[1],'Peso normalizado')
     axes[1].text(.04,.045,f'Base: n = 246  |  n efetivo = {neff:.1f}\nNo recorte: {int(in_wells.sum())} poços',transform=axes[1].transAxes,fontsize=8.5,bbox={'facecolor':'white','edgecolor':'none','alpha':.9})
-    fig.suptitle('Densidade de perfuração e ponderação',fontweight='bold',fontsize=14,color=INK)
-    save(fig,'fig06_densidade_e_pesos')
+    save(fig,'fig06_densidade_e_pesos', include_footer=False)
 
     # 06. Spatial folds reconstructed deterministically from exported well positions.
     bx=np.arange(int(np.floor(672500/15000)),int(np.ceil(946500/15000)))
     by=np.arange(int(np.floor(8679500/15000)),int(np.ceil(9031250/15000)))
     checker=(by[:,None]+bx[None,:])%5
-    fig=plt.figure(figsize=(10.7,7.6),layout='constrained');gs=fig.add_gridspec(1,2,width_ratios=[1.7,1])
-    ax=fig.add_subplot(gs[0]);mapaxis(ax,False)
+    fig, ax = plt.subplots(figsize=(7.8, 8.3), layout='constrained')
+    mapaxis(ax, False)
     cmap=colors.ListedColormap(['#b5d6e8','#b5dccc','#f3d4a2','#d1c4df','#e5b9b9'])
     ax.imshow(checker,origin='lower',extent=(bx[0]*15,(bx[-1]+1)*15,by[0]*15,(by[-1]+1)*15),cmap=cmap,vmin=-.5,vmax=4.5,interpolation='nearest')
     scatter_wells(ax,size=18,alpha=.9);ax.legend(loc='lower right',fontsize=8)
-    ax.set_title('Grupos espaciais de teste',loc='left',fontweight='bold',color=INK)
-    ax2=fig.add_subplot(gs[1]);ax2.axis('off')
     counts=pd.crosstab(W.fold,W.Target).reindex(index=range(5),columns=[0,1],fill_value=0)
     counts.columns=['Secos','Descobertas'];counts['Total']=counts.sum(axis=1)
     counts.to_csv(OUTDATA/'contagem_folds.csv',index_label='fold')
-    ax2.text(0,.93,'Poços por grupo · base completa',fontsize=11,fontweight='bold',color=INK,transform=ax2.transAxes)
-    tab=ax2.table(cellText=[[f'{i}',*map(str,counts.loc[i].tolist())] for i in counts.index],
-                  colLabels=['Grupo','Secos','Desc.','Total'],cellLoc='center',loc='center',bbox=[0,.38,1,.48]);tab.auto_set_font_size(False);tab.set_fontsize(9.2)
-    for (r,c),cell in tab.get_celld().items():
-        cell.set_edgecolor('#d8e1e6');cell.set_facecolor('#edf2f5' if r==0 else ('#ffffff' if r%2 else '#f6f8f9'))
-        if r>0 and c==0:cell.set_facecolor(cmap(r-1))
-        if r==0:cell.set_text_props(weight='bold',color=INK)
-    ax2.text(0,.22,f'Blocos de 15 × 15 km\nSem faixa de exclusão (buffer)\n{int(W.dentro_recorte.sum())} de 246 poços dentro do recorte\nGrupos reconstruídos pela regra do código',fontsize=8.8,color=INK,transform=ax2.transAxes,linespacing=1.5)
-    save(fig,'fig07_blocos_e_folds')
+    save(fig, 'fig07_blocos_e_folds', include_footer=False)
 
     # S1. Refit GPR means and variances from current input snapshot.
     fig,axes=plt.subplots(2,2,figsize=(11.5,10.8),layout='constrained')

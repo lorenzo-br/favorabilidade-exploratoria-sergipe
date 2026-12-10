@@ -221,13 +221,7 @@
           "@id": "reference/favorabilidade_independente.tif#distribuicao"
         },
         {
-          "@id": "reference/favorabilidade_independente_recorte_provisorio.tif#distribuicao"
-        },
-        {
           "@id": "reference/suporte_independente.tif#distribuicao"
-        },
-        {
-          "@id": "reference/suporte_independente_recorte_provisorio.tif#distribuicao"
         },
         {
           "@id": "reference/recorte_utilizado.geojson#distribuicao"
@@ -1039,39 +1033,6 @@
     },
     {
       "@type": "dcat:Distribution",
-      "@id": "reference/favorabilidade_independente_recorte_provisorio.tif#distribuicao",
-      "dct:title": {
-        "@value": "Mapa de favorabilidade no recorte",
-        "@language": "pt-BR"
-      },
-      "dct:description": {
-        "@value": "Escore relativo de favorabilidade do modelo final. Grade de apresentação em EPSG:31984, com −9999 fora do domínio.",
-        "@language": "pt-BR"
-      },
-      "dcat:downloadURL": {
-        "@id": "reference/favorabilidade_independente_recorte_provisorio.tif"
-      },
-      "dcat:mediaType": {
-        "@id": "https://www.iana.org/assignments/media-types/image/tiff"
-      },
-      "dcat:byteSize": {
-        "@value": "6168664",
-        "@type": "xsd:decimal"
-      },
-      "dct:rights": {
-        "@id": "#direitos-dados"
-      },
-      "dct:relation": [
-        {
-          "@id": "https://epsg.io/31984"
-        },
-        {
-          "@id": "reference/recorte_utilizado.geojson"
-        }
-      ]
-    },
-    {
-      "@type": "dcat:Distribution",
       "@id": "reference/suporte_independente.tif#distribuicao",
       "dct:title": {
         "@value": "Mapa de suporte geoquímico na grade integral",
@@ -1089,39 +1050,6 @@
       },
       "dcat:byteSize": {
         "@value": "6168646",
-        "@type": "xsd:decimal"
-      },
-      "dct:rights": {
-        "@id": "#direitos-dados"
-      },
-      "dct:relation": [
-        {
-          "@id": "https://epsg.io/31984"
-        },
-        {
-          "@id": "reference/recorte_utilizado.geojson"
-        }
-      ]
-    },
-    {
-      "@type": "dcat:Distribution",
-      "@id": "reference/suporte_independente_recorte_provisorio.tif#distribuicao",
-      "dct:title": {
-        "@value": "Mapa de suporte geoquímico no recorte",
-        "@language": "pt-BR"
-      },
-      "dct:description": {
-        "@value": "Índice que combina distribuição de controles e variâncias preditivas. Grade de apresentação em EPSG:31984, com −9999 fora do domínio.",
-        "@language": "pt-BR"
-      },
-      "dcat:downloadURL": {
-        "@id": "reference/suporte_independente_recorte_provisorio.tif"
-      },
-      "dcat:mediaType": {
-        "@id": "https://www.iana.org/assignments/media-types/image/tiff"
-      },
-      "dcat:byteSize": {
-        "@value": "6168664",
         "@type": "xsd:decimal"
       },
       "dct:rights": {

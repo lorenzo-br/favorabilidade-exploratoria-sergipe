@@ -1,9 +1,11 @@
 """Recalcula os resultados publicados a partir do conjunto congelado."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 from verificar_reproducao import ROOT, REF, FIG, check_inputs
@@ -12,6 +14,36 @@ from verificar_reproducao import ROOT, REF, FIG, check_inputs
 def verificar(condicao, descricao):
     if not condicao:
         raise ValueError(descricao)
+
+
+def conferir_figuras(pdf):
+    from PIL import Image
+    from pypdf import PdfReader
+
+    manifest = json.loads((ROOT / "manifesto_insumos.json").read_text(encoding="utf-8"))["manuscrito"]
+    verificar(hashlib.sha256(pdf.read_bytes()).hexdigest() == manifest["sha256"],
+              "O PDF fornecido difere da versão do manuscrito registrada no manifesto")
+    entries = manifest["figuras"]
+    verificar(sorted(entry["figura"] for entry in entries) == list(range(1, 11)),
+              "O manifesto deve identificar as Figuras 1 a 10")
+    assets = set((REF / "figuras_do_manuscrito").glob("*.png"))
+    verificar(assets == {ROOT / entry["path"] for entry in entries},
+              "A pasta de figuras deve corresponder às dez imagens registradas")
+    document = PdfReader(pdf)
+    checked = []
+    for entry in entries:
+        page = document.pages[entry["pagina"] - 1]
+        number = entry["figura"]
+        caption = re.search(rf"^\s*FIGURA\s+{number}\s*[–—-]", page.extract_text(), re.MULTILINE)
+        verificar(caption is not None, f"Legenda da Figura {number} ausente na página indicada")
+        embedded = [asset.image.convert("RGB") for asset in page.images if asset.name == entry["objeto_pdf"]]
+        verificar(len(embedded) == 1, f"Objeto da Figura {number} ausente ou ambíguo no PDF")
+        with Image.open(ROOT / entry["path"]) as saved:
+            rgb = saved.convert("RGB")
+            verificar(embedded[0].size == rgb.size and embedded[0].tobytes() == rgb.tobytes(),
+                      f"A Figura {number} difere dos pixels gravados no PDF")
+        checked.append({"figura": number, "pagina": entry["pagina"], "pixels": list(embedded[0].size)})
+    return checked
 
 
 def geo_tiff(path):
@@ -126,10 +158,11 @@ def conferir(base, rasters):
     verificar(score_nodata is None and support_nodata is None, "NoData na grade integral")
     roi = recorte.grid_mask()
     for nome, grid in (("favorabilidade", score), ("suporte", support)):
-        clipped, nodata = geo_tiff(rasters / f"{nome}_independente_recorte_provisorio.tif")
-        verificar(nodata == "-9999" and np.array_equal(clipped[roi], grid[roi])
-                  and (clipped[~roi] == -9999).all() and ((grid >= 0) & (grid <= 1)).all(),
-                  f"Valores ou recorte da Figura 10: {nome}")
+        verificar(((grid >= 0) & (grid <= 1)).all(), f"Valores da Figura 10: {nome}")
+        if rasters != REF:
+            clipped, nodata = geo_tiff(rasters / f"{nome}_independente_recorte_provisorio.tif")
+            verificar(nodata == "-9999" and np.array_equal(clipped[roi], grid[roi])
+                      and (clipped[~roi] == -9999).all(), f"Recorte da Figura 10: {nome}")
     cells = int(roi.sum())
     inside = recorte.contains(coords[:, 0], coords[:, 1])
     verificar(cells == 371206 and wells.index[~inside].tolist() == ["2-PE-1A-SE"],
@@ -166,6 +199,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--recalculado", action="store_true",
                         help="Confere as saídas da execução com os valores publicados.")
+    parser.add_argument("--pdf", type=Path, help="Confere os pixels das dez figuras no PDF do manuscrito.")
     args = parser.parse_args()
     if os.environ.get("BOUNDARY_GEOJSON"):
         parser.error("Remova BOUNDARY_GEOJSON para conferir o recorte do artigo.")
@@ -173,6 +207,8 @@ def main():
     base = ROOT / ("outputs/base_compilada" if args.recalculado else "data/base_compilada")
     rasters = FIG / "dados_derivados" if args.recalculado else REF
     report = conferir(base, rasters)
+    if args.pdf is not None:
+        report["figuras_conferidas_no_pdf"] = conferir_figuras(args.pdf)
     print(json.dumps({"origem": "recálculo" if args.recalculado else "base congelada", **report},
                      indent=2, ensure_ascii=False))
 

@@ -13,7 +13,8 @@ from stage1_charge import normalize_well_name
 names=['fig01_pocos_e_dominio','fig04_custos_dijkstra',
  'fig05_acessibilidade_e_fontes','fig06_densidade_e_pesos','fig07_blocos_e_folds',
  'fig08_roc_precision_revocacao','fig09_shapley',
- 'fig10_favorabilidade_e_suporte','figS1_gpr_formacoes_reproducao','figS2_dependencias_shapley_independentes',
+ 'fig10_favorabilidade_e_suporte_faixas',
+ 'figS1_gpr_formacoes_reproducao','figS2_dependencias_shapley_independentes',
  'figS3_suporte_independente','figS4_quadrantes_independentes','figS5_validacao_espessura_rf','figS6_cobertura_imputacao_rf']
 hashes={}
 for name in names:

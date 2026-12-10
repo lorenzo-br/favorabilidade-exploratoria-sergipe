@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 
 ROOT=Path(__file__).resolve().parent
 STUDY=ROOT/'study'
@@ -81,18 +82,29 @@ def check_full():
         if not np.isclose(current[key], reference[key], atol=1e-7, rtol=1e-7):
             failures.append(f"{key}: {current[key]:.9f} vs. {reference[key]:.9f}")
 
+    sys.path.insert(0, str(FIG))
+    import recorte
+
+    roi = recorte.grid_mask()
     raster_diffs = {}
     for product in ("favorabilidade", "suporte"):
-        for suffix in ("", "_recorte_provisorio"):
-            name = f"{product}_independente{suffix}.tif"
-            with Image.open(data / name) as a, Image.open(REF / name) as b:
-                grid_a, grid_b = np.asarray(a), np.asarray(b)
-                if any(a.tag_v2.get(key) != b.tag_v2.get(key) for key in (33550, 33922, 34735, 42113)):
+        stem = f"{product}_independente"
+        with Image.open(REF / f"{stem}.tif") as raster:
+            full = np.asarray(raster)
+            geo = tuple(raster.tag_v2[key] for key in (33550, 33922, 34735, 34737))
+        for suffix, expected, nodata in (
+            ("", full, None), ("_recorte_provisorio", np.where(roi, full, -9999), "-9999"),
+        ):
+            name = f"{stem}{suffix}.tif"
+            with Image.open(data / name) as raster:
+                grid = np.asarray(raster)
+                current_geo = tuple(raster.tag_v2.get(key) for key in (33550, 33922, 34735, 34737))
+                if current_geo != geo or raster.tag_v2.get(42113) != nodata:
                     failures.append(f"{name}: georreferenciamento ou NoData divergente")
-            if grid_a.shape != grid_b.shape or not np.isfinite(grid_a).all():
+            if not np.isfinite(grid).all() or grid.shape != expected.shape:
                 failures.append(f"{name}: grade inválida")
                 continue
-            delta = float(np.max(np.abs(grid_a - grid_b)))
+            delta = float(np.max(np.abs(grid - expected)))
             raster_diffs[name] = delta
             if delta > 1e-5:
                 failures.append(f"{name}: diferença máxima {delta:.8g}")
